@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Shapes a Person's Character? | A Biblical Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg-card: #141720;
+    --bg-elevated: #1c2030;
+    --border: rgba(255,255,255,0.08);
+    --text: #eef0f4;
+    --text-muted: #8b93a7;
+
+    --accent: #f0b429;
+    --accent-rgb: 240, 180, 41;
+    --accent2: #dc2626;
+    --accent2-rgb: 220, 38, 38;
+    --accent3: #2563eb;
+    --accent3-rgb: 37, 99, 235;
+    --green: #65a30d;
+    --green-rgb: 101, 163, 13;
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --sb-width: 280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 1.25; }
+  p { color: var(--text); }
+  a { color: var(--accent); }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+  section { position: relative; padding: 64px 0; }
+  .section-label { display: inline-block; font-family: var(--font-mono); font-size: 12px; color: var(--accent3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  section h2 { font-size: 30px; font-weight: 700; margin-bottom: 20px; }
+  section p { font-size: 16px; margin-bottom: 16px; color: #c9cedb; }
+  section p:last-of-type { margin-bottom: 0; }
+  .lede { font-size: 18px; color: var(--text); }
+
+  #reading-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 999; background: transparent; pointer-events: none; }
+  #reading-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); background-size: 200% 100%; animation: bar-shimmer 3s linear infinite; transition: width 0.15s ease-out; border-radius: 0 2px 2px 0; box-shadow: 0 0 8px var(--accent); }
+  @keyframes bar-shimmer { 0% { background-position: 0% 0%; } 100% { background-position: 200% 0%; } }
+
+  #sidebar { position: fixed; top: 0; left: 0; width: var(--sb-width); height: 100vh; background: var(--bg-card); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 200; transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); overflow: hidden; }
+  #sidebar.open { transform: translateX(0); }
+  @media (min-width: 861px) { #sidebar { transform: translateX(0); } }
+
+  .sb-header { padding: 24px 20px 18px; border-bottom: 1px solid var(--border); position: relative; }
+  .sb-symbol { font-size: 28px; display: block; margin-bottom: 8px; }
+  .sb-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+  .sb-subtitle { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; }
+  #sb-close { position: absolute; top: 18px; right: 16px; background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; display: none; min-width: 44px; min-height: 44px; }
+  @media (max-width: 860px) { #sb-close { display: block; } }
+
+  .sb-progress-wrap { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .sb-progress-label { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  #sb-progress-pct { color: var(--accent); font-weight: 700; }
+  .sb-progress-track { height: 3px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  #sb-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.15s ease-out; }
+
+  #sb-nav { flex: 1; overflow-y: auto; padding: 12px 0 20px; }
+  .sb-group-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 14px 20px 6px; opacity: 0.7; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 10px 20px 10px 18px; color: var(--text-muted); text-decoration: none; font-size: 13.5px; border-left: 3px solid transparent; transition: all 0.18s; cursor: pointer; }
+  .sb-link:hover { color: var(--text); background: rgba(var(--accent-rgb),0.05); border-left-color: var(--text-muted); }
+  .sb-link.active { color: var(--accent); border-left-color: var(--accent); background: rgba(var(--accent-rgb),0.1); font-weight: 700; }
+  .sb-icon { flex-shrink: 0; }
+  .sb-link-text { flex: 1; }
+  .sb-section-num { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .sb-time { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-muted); flex-shrink: 0; }
+
+  .sb-footer { padding: 14px 20px; border-top: 1px solid var(--border); font-size: 10px; color: var(--text-muted); }
+
+  #sb-overlay { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 199; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  #sb-overlay.visible { opacity: 1; pointer-events: auto; }
+  @media (min-width: 861px) { #sb-overlay { display: none; } }
+
+  #topbar { position: fixed; top: 4px; left: var(--sb-width); right: 0; height: 56px; background: var(--bg-card); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 90; gap: 10px; }
+  @media (max-width: 860px) { #topbar { left: 0; } }
+  #menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 20px; cursor: pointer; min-width: 44px; min-height: 44px; }
+  @media (max-width: 860px) { #menu-btn { display: block; } }
+  #topbar-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; flex: 1; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .topbar-icon-btn { display: flex; align-items: center; gap: 6px; background: rgba(var(--accent-rgb),0.08); border: 1px solid rgba(var(--accent-rgb),0.25); border-radius: 20px; padding: 6px 14px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); cursor: pointer; transition: background 0.15s, border-color 0.15s; min-height: 36px; }
+  .topbar-icon-btn:hover { background: rgba(var(--accent-rgb),0.16); }
+  .topbar-icon-btn.speaking { animation: listen-pulse 1.6s ease-in-out infinite; }
+  @keyframes listen-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb),0.35); } 50% { box-shadow: 0 0 0 6px rgba(var(--accent-rgb),0); } }
+  @media (max-width: 860px) { .listen-label, .print-label { display: none; } }
+
+  #search-wrap { position: relative; }
+  #search-input { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 8px 14px; color: var(--text); font-family: var(--font-body); font-size: 13px; width: 150px; min-height: 36px; }
+  @media (max-width: 640px) { #search-input { width: 100px; } }
+  #search-input:focus { outline: none; border-color: var(--accent2); width: 190px; }
+  #search-results { position: absolute; top: calc(100% + 6px); right: 0; width: 260px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); z-index: 300; overflow: hidden; display: none; }
+  #search-results.visible { display: block; }
+  .search-result-item { padding: 10px 14px; cursor: pointer; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .search-result-item:last-child { border-bottom: none; }
+  .search-result-item:hover, .search-result-item.active { background: rgba(var(--accent-rgb),0.1); }
+  .search-result-label { color: var(--text); font-weight: 600; display: block; }
+
+  #reading-pill { position: fixed; bottom: 80px; right: 28px; background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb),0.3); border-radius: 28px; padding: 8px 16px 8px 10px; display: flex; align-items: center; gap: 10px; z-index: 150; box-shadow: 0 4px 24px rgba(0,0,0,0.4); opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; pointer-events: none; min-width: 180px; }
+  #reading-pill.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 500px) { #reading-pill { right: auto; left: 16px; bottom: 76px; min-width: 150px; } }
+  #pill-ring { width: 36px; height: 36px; flex-shrink: 0; position: relative; }
+  #pill-ring svg { width: 36px; height: 36px; transform: rotate(-90deg); }
+  .ring-track { fill: none; stroke: var(--border); stroke-width: 3; }
+  .ring-fill { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; transition: stroke-dashoffset 0.4s ease; }
+  #pill-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: var(--accent); font-family: var(--font-mono); }
+  #pill-section { font-size: 11px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+  #pill-label { font-size: 9.5px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; font-family: var(--font-mono); }
+
+  #back-to-top { position: fixed; bottom: 28px; right: 28px; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--bg); border: none; font-size: 18px; cursor: pointer; z-index: 149; box-shadow: 0 4px 16px rgba(0,0,0,0.4); opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; pointer-events: none; }
+  #back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  @media (max-width: 500px) { #back-to-top { right: 16px; bottom: 16px; } }
+
+  #main { margin-left: var(--sb-width); padding-top: 60px; }
+  @media (max-width: 860px) { #main { margin-left: 0; } }
+
+  .hero { position: relative; padding: 64px 0 56px; text-align: center; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb),0.14) 0%, transparent 70%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 24px 24px; pointer-events: none; }
+  .hero-eyebrow { font-family: var(--font-mono); font-size: 12px; color: var(--accent2); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px; position: relative; }
+  .hero h1 { font-size: 40px; font-weight: 700; text-shadow: 0 0 60px rgba(var(--accent-rgb),0.35); position: relative; margin-bottom: 16px; }
+  .hero-tagline { font-family: var(--font-body); font-style: italic; font-size: 18px; color: var(--text-muted); margin-bottom: 8px; position: relative; }
+  .hero-meta { margin: 12px 0 20px; display: flex; justify-content: center; gap: 12px; position: relative; }
+  .read-time-pill { font-family: var(--font-mono); font-size: 11px; color: var(--accent); background: rgba(var(--accent-rgb),0.1); border: 1px solid rgba(var(--accent-rgb),0.3); border-radius: 20px; padding: 4px 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero-intro { max-width: 560px; margin: 0 auto; color: var(--text); font-size: 17px; position: relative; }
+
+  .section-quote { position: relative; margin: 32px 0 8px; padding: 20px 24px 20px 28px; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 0 12px 12px 0; }
+  .quote-mark { width: 28px; height: 28px; fill: var(--accent); opacity: 0.35; margin-bottom: 8px; }
+  .quote-text { font-style: italic; font-size: 1.05rem; line-height: 1.6; color: var(--text); margin: 0 0 8px; }
+  .quote-attribution { font-style: normal; font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+
+  .callout { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--accent3); border-radius: 0 12px 12px 0; padding: 18px 20px; margin: 24px 0; }
+  .callout-label { font-family: var(--font-mono); font-size: 11px; color: var(--accent3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; display: block; font-weight: 700; }
+
+  .pull-quote { font-family: var(--font-display); font-size: 22px; line-height: 1.4; color: var(--accent); text-align: center; padding: 20px 10px; margin: 28px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stat-card { background: linear-gradient(135deg, rgba(var(--accent-rgb),0.1), rgba(var(--accent2-rgb),0.06)); border: 1px solid rgba(var(--accent-rgb),0.25); border-radius: 14px; padding: 20px 22px; margin: 24px 0; }
+  .stat-num { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--accent); display: block; margin-bottom: 4px; }
+  .stat-desc { font-size: 14px; color: var(--text-muted); }
+
+  .tactic-card { cursor: pointer; padding: 16px 20px; min-height: 56px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; }
+  .tactic-card:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  .tactic-header { display: flex; align-items: center; gap: 12px; pointer-events: none; }
+  .tactic-num { font-family: var(--font-mono); font-size: 12px; color: var(--accent); flex-shrink: 0; width: 24px; }
+  .tactic-header h3 { font-size: 16px; flex: 1; }
+  .tactic-chevron { color: var(--text-muted); transition: transform 0.25s; flex-shrink: 0; }
+  .tactic-card.open .tactic-chevron { transform: rotate(180deg); }
+  .tactic-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s ease; padding: 0; }
+  .tactic-card.open .tactic-body { max-height: 800px; padding: 14px 0 0 36px; }
+  .tactic-why { font-size: 13px; color: var(--accent3); font-weight: 600; margin-bottom: 8px; }
+  .tactic-what { font-size: 14.5px; color: var(--text); margin-bottom: 8px; }
+  .tactic-how { font-size: 14px; color: var(--text-muted); }
+  .anchor-pulse { animation: anchor-flash 1.2s ease; }
+  @keyframes anchor-flash { 0%,100% { box-shadow: none; } 30% { box-shadow: 0 0 0 3px rgba(var(--accent2-rgb),0.4); } }
+
+  .step-flow { display: flex; flex-direction: column; gap: 0; margin: 28px 0; }
+  .flow-step { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; }
+  .flow-num { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: rgba(var(--accent-rgb),0.12); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
+  .flow-content h4 { font-size: 16px; margin-bottom: 4px; color: var(--text); }
+  .flow-content p { font-size: 14px; color: var(--text-muted); margin-bottom: 2px; }
+  .flow-ref { font-family: var(--font-mono); font-size: 11px; color: var(--accent3); }
+  .flow-connector { width: 2px; height: 24px; background: linear-gradient(var(--accent), var(--accent2)); margin-left: 21px; }
+
+  .chart-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 28px 0; }
+  .chart-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+  .chart-note { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; font-style: italic; }
+  canvas { max-width: 100%; }
+
+  .applies-to-tag { display: inline-block; font-family: var(--font-mono); font-size: 10px; color: var(--accent2); background: rgba(var(--accent2-rgb),0.1); border: 1px solid rgba(var(--accent2-rgb),0.3); border-radius: 12px; padding: 3px 10px; margin-top: 8px; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .applies-to-tag:hover { background: rgba(var(--accent2-rgb),0.2); border-color: var(--accent2); }
+
+  .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+  @media (max-width: 640px) { .action-grid { grid-template-columns: 1fr; } }
+  .action-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .action-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+  .action-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; color: var(--text); }
+  .action-desc { font-size: 13.5px; color: var(--text-muted); }
+  .checklist-box { background: rgba(var(--green-rgb),0.08); border: 1px solid rgba(var(--green-rgb),0.3); border-radius: 14px; padding: 20px; margin-top: 20px; }
+  .checklist-box h4 { font-size: 14px; color: var(--green); margin-bottom: 10px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+  .checklist-item { display: flex; gap: 8px; align-items: baseline; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+  .checklist-item::before { content: '☐'; color: var(--green); flex-shrink: 0; }
+
+  .contrast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+  @media (max-width: 640px) { .contrast-grid { grid-template-columns: 1fr; } }
+  .contrast-col { border-radius: 14px; padding: 18px; }
+  .contrast-col.benefits { background: rgba(var(--green-rgb),0.07); border-top: 3px solid var(--green); }
+  .contrast-col.consequences { background: rgba(var(--accent2-rgb),0.07); border-top: 3px solid var(--accent2); }
+  .contrast-col h4 { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
+  .contrast-col.benefits h4 { color: var(--green); }
+  .contrast-col.consequences h4 { color: var(--accent2); }
+  .contrast-item { display: flex; gap: 10px; margin-bottom: 14px; align-items: baseline; }
+  .contrast-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .benefits .contrast-dot { background: var(--green); }
+  .consequences .contrast-dot { background: var(--accent2); }
+  .contrast-item strong { display: block; font-size: 14px; color: var(--text); margin-bottom: 2px; }
+  .contrast-item span { font-size: 13.5px; color: var(--text-muted); }
+
+  .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+  @media (max-width: 640px) { .dd-grid { grid-template-columns: 1fr; } }
+  .dd-col { padding: 4px 0 4px 16px; }
+  .dd-col.dos { border-left: 4px solid var(--green); }
+  .dd-col.donts { border-left: 4px solid var(--accent2); }
+  .dd-col h4 { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
+  .dd-col.dos h4 { color: var(--green); }
+  .dd-col.donts h4 { color: var(--accent2); }
+  .dd-item { margin-bottom: 14px; font-size: 14px; }
+  .dd-item strong { display: block; color: var(--text); margin-bottom: 2px; }
+  .dd-item span { color: var(--text-muted); font-size: 13.5px; }
+
+  .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin: 24px 0; }
+  @media (max-width: 640px) { .story-grid { grid-template-columns: 1fr; } }
+  .story-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; cursor: default; transition: transform 0.2s, border-color 0.2s; }
+  .story-card:hover { transform: translateY(-3px); }
+  #section-08 .story-card:hover { border-color: var(--accent); }
+  #section-09 .story-card:hover { border-color: var(--accent2); }
+  .story-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .story-avatar { font-size: 26px; }
+  .story-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; flex: 1; }
+  .story-trait { font-family: var(--font-mono); font-size: 9.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; display: block; width: 100%; margin-top: 2px; }
+  #section-09 .story-trait { color: var(--accent2); }
+  .story-hook { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .story-toggle { background: none; border: none; cursor: pointer; font-family: var(--font-mono); font-size: 12px; color: var(--accent); padding: 8px 0; text-align: left; min-height: 44px; }
+  #section-09 .story-toggle { color: var(--accent2); }
+  .story-full { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.2s ease; font-size: 14px; color: var(--text); }
+  .story-full.open { max-height: 3000px; padding-top: 10px; }
+  .story-full p { color: var(--text); font-size: 14px; margin-bottom: 10px; }
+
+  #quiz-progress-bar { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+  #quiz-score-display { color: var(--accent); font-weight: 600; }
+  .quiz-progress-sep { opacity: 0.5; }
+  .quiz-card { padding: 28px 22px; border-radius: 20px; background: var(--bg-card); border: 1px solid var(--border); }
+  .quiz-q-text { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.35; margin: 0 0 22px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-option { text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 14px 16px; min-height: 44px; cursor: pointer; font-family: inherit; font-size: 15px; transition: border-color 0.15s, background 0.15s; }
+  .quiz-option:hover:not(:disabled) { border-color: var(--accent3); }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-option.correct { border-color: var(--green); color: var(--green); }
+  .quiz-option.selected.wrong { border-color: var(--accent2); color: var(--accent2); }
+  #quiz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+  .quiz-nav-btn { font-family: var(--font-mono); font-size: 13px; font-weight: 600; border-radius: 12px; padding: 13px 22px; cursor: pointer; min-height: 44px; background: none; border: 1px solid var(--border); color: var(--text-muted); }
+  .quiz-nav-btn[disabled] { opacity: 0.35; cursor: not-allowed; }
+  .quiz-nav-btn-primary { background: var(--accent3); border-color: var(--accent3); color: #fff; }
+  .quiz-nav-btn-primary[disabled] { background: rgba(var(--accent3-rgb),0.35); border-color: transparent; color: rgba(255,255,255,0.5); }
+  .quiz-complete { margin-top: 32px; padding: 28px 22px; border-radius: 14px; background: linear-gradient(135deg, rgba(var(--accent-rgb),0.12), rgba(var(--accent3-rgb),0.12)); border: 1px solid rgba(var(--accent-rgb),0.3); text-align: center; }
+  .quiz-complete-score { font-family: var(--font-display); font-size: 26px; color: var(--accent); margin-bottom: 8px; }
+  #quiz-complete-message { color: var(--text-muted); margin-bottom: 4px; }
+  .quiz-review-list { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; text-align: left; }
+  .quiz-review-item { padding: 12px 14px; border: 1px solid rgba(var(--accent3-rgb),0.25); border-radius: 8px; }
+  .quiz-review-link { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--accent3); text-decoration: none; cursor: pointer; margin-bottom: 6px; }
+  .quiz-review-link:hover { text-decoration: underline; }
+  .quiz-review-explanation { margin: 0; color: var(--text-muted); font-size: 13.5px; line-height: 1.5; }
+  .quiz-retake-btn { font-family: var(--font-mono); font-size: 12px; background: none; border: 1px solid var(--accent); color: var(--accent); border-radius: 20px; padding: 10px 20px; cursor: pointer; min-height: 44px; }
+
+  .takeaway-banner { background: linear-gradient(135deg, rgba(var(--accent-rgb),0.14), rgba(var(--accent3-rgb),0.1)); border: 1px solid rgba(var(--accent-rgb),0.3); border-radius: 20px; padding: 30px 26px; margin: 24px 0; }
+  .takeaway-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .takeaway-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .takeaway-item a.applies-to-tag { display: inline-block; margin: 0 0 6px; }
+  .takeaway-num { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+  .takeaway-item h4 { font-size: 16px; margin-bottom: 6px; }
+  .takeaway-item p { font-size: 14px; color: var(--text-muted); margin: 0; }
+
+  .disclaimer-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .disclaimer-card h4 { font-size: 14px; margin: 18px 0 8px; color: var(--text); }
+  .disclaimer-card h4:first-child { margin-top: 0; }
+  .disclaimer-card p, .disclaimer-card li { font-size: 13.5px; color: var(--text-muted); }
+  .disclaimer-card ul { padding-left: 20px; margin-bottom: 6px; }
+  .disclaimer-card li { margin-bottom: 4px; }
+
+  footer { text-align: center; padding: 40px 20px 60px; font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+
+  @media (max-width: 860px) {
+    #topbar-title { max-width: 50vw; }
+    canvas { max-width: 100%; height: 260px !important; }
+    .quiz-options, .story-grid, .action-grid, .contrast-grid, .dd-grid { grid-template-columns: 1fr; }
+    .section-inner, .container { padding-left: 16px; padding-right: 16px; }
+  }
+
+  @media print {
+    #sidebar, #sb-overlay, #topbar, #reading-bar, #reading-pill, #back-to-top, .story-toggle, #print-pdf-btn { display: none !important; }
+    #main { margin-left: 0; padding-top: 0; }
+    body { background: #fff; color: #000; }
+    .story-full { max-height: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="reading-bar"><div id="reading-bar-fill"></div></div>
+
+<div id="sb-overlay"></div>
+<nav id="sidebar" aria-label="Guide navigation">
+  <div class="sb-header">
+    <span class="sb-symbol">✝️</span>
+    <div class="sb-title">What Shapes a Person's Character?</div>
+    <div class="sb-subtitle">Biblical Guide</div>
+    <button id="sb-close" aria-label="Close menu">✕</button>
+  </div>
+  <div class="sb-progress-wrap">
+    <div class="sb-progress-label"><span>Reading Progress</span><span id="sb-progress-pct">0%</span></div>
+    <div class="sb-progress-track"><div id="sb-progress-fill"></div></div>
+  </div>
+  <div id="sb-nav">
+    <div class="sb-group-label">Foundations</div>
+    <a class="sb-link" href="#section-01" data-section-id="section-01"><span class="sb-icon">💡</span><span class="sb-link-text">Why It Matters</span><span class="sb-section-num">01</span><span class="sb-time" id="time-section-01"></span></a>
+    <a class="sb-link" href="#section-02" data-section-id="section-02"><span class="sb-icon">📖</span><span class="sb-link-text">What Is Character?</span><span class="sb-section-num">02</span><span class="sb-time" id="time-section-02"></span></a>
+    <div class="sb-group-label">The Framework</div>
+    <a class="sb-link" href="#section-03" data-section-id="section-03"><span class="sb-icon">🧩</span><span class="sb-link-text">14 Influences</span><span class="sb-section-num">03</span><span class="sb-time" id="time-section-03"></span></a>
+    <a class="sb-link" href="#section-04" data-section-id="section-04"><span class="sb-icon">⚙️</span><span class="sb-link-text">How It Works</span><span class="sb-section-num">04</span><span class="sb-time" id="time-section-04"></span></a>
+    <a class="sb-link" href="#section-05" data-section-id="section-05"><span class="sb-icon">🛠️</span><span class="sb-link-text">Applying It Daily</span><span class="sb-section-num">05</span><span class="sb-time" id="time-section-05"></span></a>
+    <div class="sb-group-label">Living It Out</div>
+    <a class="sb-link" href="#section-06" data-section-id="section-06"><span class="sb-icon">⚖️</span><span class="sb-link-text">Benefits & Consequences</span><span class="sb-section-num">06</span><span class="sb-time" id="time-section-06"></span></a>
+    <a class="sb-link" href="#section-07" data-section-id="section-07"><span class="sb-icon">✅</span><span class="sb-link-text">Dos & Don'ts</span><span class="sb-section-num">07</span><span class="sb-time" id="time-section-07"></span></a>
+    <div class="sb-group-label">Real Lives</div>
+    <a class="sb-link" href="#section-08" data-section-id="section-08"><span class="sb-icon">👤</span><span class="sb-link-text">Famous Individuals</span><span class="sb-section-num">08</span><span class="sb-time" id="time-section-08"></span></a>
+    <a class="sb-link" href="#section-09" data-section-id="section-09"><span class="sb-icon">🏛️</span><span class="sb-link-text">Organizations</span><span class="sb-section-num">09</span><span class="sb-time" id="time-section-09"></span></a>
+    <div class="sb-group-label">Wrap Up</div>
+    <a class="sb-link" href="#section-10" data-section-id="section-10"><span class="sb-icon">📝</span><span class="sb-link-text">Quiz</span><span class="sb-section-num">10</span><span class="sb-time" id="time-section-10"></span></a>
+    <a class="sb-link" href="#section-11" data-section-id="section-11"><span class="sb-icon">🎯</span><span class="sb-link-text">Key Takeaways</span><span class="sb-section-num">11</span><span class="sb-time" id="time-section-11"></span></a>
+    <a class="sb-link" href="#section-12" data-section-id="section-12"><span class="sb-icon">📚</span><span class="sb-link-text">Sources</span><span class="sb-section-num">12</span><span class="sb-time" id="time-section-12"></span></a>
+  </div>
+  <div class="sb-footer">Scripture: King James Version (KJV)</div>
+</nav>
+
+<header id="topbar">
+  <button id="menu-btn" aria-label="Open menu">☰</button>
+  <div id="topbar-title">Introduction</div>
+  <div class="topbar-actions">
+    <button id="listen-toggle" class="topbar-icon-btn" aria-label="Listen to this guide aloud" aria-pressed="false" title="Listen aloud">
+      <span class="listen-icon">🔊</span><span class="listen-label">Listen</span>
+    </button>
+    <button id="print-pdf-btn" class="topbar-icon-btn" aria-label="Print or save this guide as a PDF" title="Print / Save as PDF">
+      <span>🖨️</span><span class="print-label">Print</span>
+    </button>
+    <div id="search-wrap">
+      <input type="text" id="search-input" placeholder="Search..." aria-label="Search this guide" autocomplete="off">
+      <div id="search-results"></div>
+    </div>
+  </div>
+</header>
+
+<div id="reading-pill">
+  <div id="pill-ring">
+    <svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.9"/><circle class="ring-fill" id="ring-fill-circle" cx="18" cy="18" r="15.9"/></svg>
+    <div id="pill-pct">0%</div>
+  </div>
+  <div><div id="pill-section">Introduction</div><div id="pill-label">Reading Progress</div></div>
+</div>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<main id="main">
+<div class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Interactive Guide</div>
+    <h1>What Shapes a Person's<br>Character?</h1>
+    <p class="hero-tagline">A biblical look at the 14 forces that quietly build — or quietly erode — who you become.</p>
+    <div class="hero-meta"><span class="read-time-pill" id="total-read-time">⏱ Calculating...</span></div>
+    <p class="hero-intro">Character isn't an accident, and it isn't fixed. Scripture describes it as something formed, day by day, choice by choice, by what fills your heart, what you feed your mind, and who you let close. This guide walks through what the Bible actually says shapes a person's character, and what to do about it.</p>
+  </div>
+</div>
+
+<section id="section-01">
+  <div class="container">
+    <span class="section-label">Section 01</span>
+    <h2>Why This Matters</h2>
+    <p class="lede">Your character is being built right now, whether you notice it or not. The question is not whether it's forming — it's what's forming it.</p>
+
+    <p>Think about the last time you were cut off in traffic, or someone took credit for your work. What came out of you in that moment wasn't random. It was already there, waiting. Character is not the mask you put on for church or for job interviews. It's what shows up automatically, under pressure, when you don't have time to perform.</p>
+
+    <p>Most people spend their lives trying to manage their behavior instead of their character. They set a New Year's resolution to be more patient. They apologize for the outburst, again. They try harder for a while, and then, under enough stress, the same old response comes right back out. That's because behavior is the leaf, and character is the root. You can trim leaves forever and the tree stays the same shape underneath.</p>
+
+    <p>The Bible takes a very different approach to this problem than most self-improvement advice does. It doesn't start with "try harder." It starts with a diagnosis: your outward life flows from an inward source. If you want different fruit, something has to change at the root — not just the branches. That's a much bigger claim than "change your habits." It means character formation is less like editing a résumé and more like a slow, ongoing transformation of who you actually are underneath.</p>
+
+    <div class="pull-quote">"You can't win a war against your own habits by only fighting on the surface."</div>
+
+    <p>Here's the real-world cost of getting this wrong. If you believe character is just about willpower, you'll burn out trying to white-knuckle your way through every temptation, every short temper, every moment of pride. You'll succeed for a while, then fail, then feel like a fraud, then either give up on growth entirely or double down on empty rule-keeping. Neither path leads anywhere good. Both are exhausting, and both miss what the Bible actually teaches about how people change.</p>
+
+    <p>On the other hand, if you understand that character is shaped by real, identifiable forces, some inside you and some around you, you can actually do something about it. You're not stuck. You're not simply "born this way" with no hope of change. Scripture describes real people, murderers, liars, cowards, who became known for courage, integrity, and love. That transformation followed a pattern. It wasn't magic, and it wasn't only effort. It was a combination of the heart's condition, a relationship with God, the influence of the Holy Spirit, the Word, the mind, the company you keep, your habits, your trials, and more.</p>
+
+    <div class="stat-card" data-source="Galatians 5:22-23, KJV">
+      <span class="stat-num">9</span>
+      <span class="stat-desc">Named "fruits" of a Spirit-shaped character in Galatians 5:22–23 — love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, and temperance. None of them are described as things you manufacture by sheer effort. They're described as fruit — the natural result of something growing inside you.</span>
+    </div>
+
+    <p>This guide walks through fourteen of those forces, each one traceable to specific Scripture, and shows how they connect into a single, workable framework: heart, thoughts, choices, habits, character, destiny. You'll see how the pieces build on each other instead of competing with each other. And you'll leave with something more useful than motivation. You'll leave with a map.</p>
+
+    <p>Whether you're trying to understand your own struggles, raise children with strong character, disciple someone new in the faith, or just make sense of why some habits stick and others don't, this matters. The stakes aren't small. Proverbs puts it plainly: your heart determines the course of your entire life. That's not a throwaway line. That's the thesis of everything that follows.</p>
+  </div>
+</section>
+
+<section id="section-02">
+  <div class="container">
+    <span class="section-label">Section 02</span>
+    <h2>What Is Character, Biblically?</h2>
+    <p class="lede">Before we can talk about what shapes character, we need a clear idea of what character actually is — because the Bible's definition is not quite the one most of us grew up with.</p>
+
+    <p>In everyday language, "character" often means personality, or reputation, or how disciplined someone is. The Bible points somewhere deeper. It describes character as the settled pattern of who you are on the inside, made visible through what you consistently do, say, and choose when nobody is grading you for it. It's not a single good deed. It's not even a string of good deeds performed for an audience. It's the default setting your life returns to once the performance stops.</p>
+
+    <p>Scripture locates the source of that default setting in one place above all others: the heart. In biblical language, the heart isn't just the seat of feelings, the way we use the word today when we say "follow your heart." It's the control center of the whole person, the place where beliefs, desires, values, and intentions all live together. Luke's Gospel says a good person produces good things out of the treasury already stored in a good heart, and an evil person produces evil out of an evil treasury. Whatever is stored up on the inside is what eventually comes out.</p>
+
+    <p>Think of it like a well. You can only draw up what's actually down there. A well full of clean water can't suddenly produce mud, and a well full of mud can't suddenly produce clean water, no matter how nice the bucket looks going down. Character, in this sense, is less about your actions and more about your source. Change the source, and the actions eventually follow. Try to change only the actions, and you're just decorating the bucket.</p>
+
+    <div class="callout">
+      <span class="callout-label">Common Misconception</span>
+      A lot of people treat character like a personality trait you're simply born with, fixed for life, like eye color. The Bible teaches the opposite. Character is formed, not fixed. It's shaped over time by the same kinds of forces we'll unpack in the next section, which means it can also be reshaped. That's actually good news: if character were unchangeable, there would be no point to correction, discipleship, or spiritual growth. Scripture assumes the opposite is true.
+    </div>
+
+    <p>This is also why the Bible treats character formation as something closer to gardening than to construction. A construction project follows a fixed blueprint and finishes on a deadline. A garden keeps growing, or stops growing, depending on ongoing conditions: sunlight, water, soil, weeds. Your character isn't a project you finish once and check off. It's a living thing that keeps responding to whatever you keep feeding it, for the rest of your life.</p>
+
+    <p>It's worth being honest that character formation isn't purely internal, either. The Bible doesn't teach a private, individualistic picture where you sit alone and simply decide to become a better person through sheer inward focus. Real people, real communities, real hardships, and real habits all play a documented role. But even those outside influences work by shaping what ends up inside your heart. A bad friendship doesn't corrupt your character directly. It corrupts it by changing what you come to value, tolerate, and desire. Everything ultimately funnels back through that same inner treasury.</p>
+
+    <p>So here's the working definition this whole guide builds on: character is the consistent pattern of desires, values, and responses that flows out of your heart, shaped over time by your relationship with God, your thought life, your habits, your relationships, and your circumstances. It shows up automatically, especially under pressure, and it can be reshaped, by grace, through the very influences we're about to walk through one by one.</p>
+
+    <blockquote class="section-quote">
+      <svg class="quote-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7c-2 0-4 2-4 5v5h5v-5H6c0-2 1-3 3-3zm10 0c-2 0-4 2-4 5v5h5v-5h-2c0-2 1-3 3-3z"/></svg>
+      <p class="quote-text">"Keep thy heart with all diligence; for out of it are the issues of life."</p>
+      <cite class="quote-attribution">— Proverbs 4:23, KJV</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="section-03">
+  <div class="container">
+    <span class="section-label">Section 03</span>
+    <h2>The 14 Influences on Character</h2>
+    <p class="lede">The Bible doesn't reduce character to one single cause. It names at least fourteen distinct forces, some inside you, some around you, that work together to shape who you become. Tap each one to see why it matters, what Scripture says, and how it plays out.</p>
+
+    <div class="tactic-card" id="comp-heart" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">01</span><h3>The Condition of the Heart</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: everything else on this list ultimately routes through here. Get this wrong and nothing else fully works.</p>
+        <p class="tactic-what">The heart, in biblical terms, is your inner command center — your desires, motives, values, beliefs, and affections all live there. "A good person produces good things from the treasury of a good heart... What you say flows from what is in your heart" (Luke 6:45).</p>
+        <p class="tactic-how">In practice: your outward behavior is fruit, not root. Two people can perform the same polite action for opposite reasons — one from genuine love, one from fear of getting caught — and the heart behind it is what Scripture actually cares about.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-relationship-with-god" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">02</span><h3>Relationship with God</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: character formation in Scripture is never presented as self-improvement done alone. It's presented as closeness with a Person.</p>
+        <p class="tactic-what">"Apart from Me you can do nothing" (John 15:5). "We are being transformed into His image with ever-increasing glory" (2 Corinthians 3:18). The closer someone walks with God, the more their character comes to resemble Christ's.</p>
+        <p class="tactic-how">In practice: this develops love, humility, patience, faithfulness, mercy, compassion, and integrity — not as isolated goals to chase, but as the natural overflow of an actual, ongoing relationship.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-holy-spirit" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">03</span><h3>The Holy Spirit</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: this is the single greatest source of godly character named in the New Testament, and it's the piece most easily mistaken for self-effort.</p>
+        <p class="tactic-what">"The fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance" (Galatians 5:22–23). Notice: fruit of the Spirit, not fruit of human willpower.</p>
+        <p class="tactic-how">In practice: as a believer surrenders control rather than gritting their teeth through it, the Holy Spirit gradually produces Christlike character from the inside out — the way a tree produces fruit, not the way a factory produces a product.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-word-of-god" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">04</span><h3>The Word of God</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: you can't live out truth you've never taken in. Scripture reshapes the raw material your mind and heart work with.</p>
+        <p class="tactic-what">"All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness" (2 Timothy 3:16–17). "I have hidden your word in my heart that I might not sin against you" (Psalm 119:11).</p>
+        <p class="tactic-how">In practice: the Bible transforms beliefs, decisions, values, and a person's sense of right and wrong. The more it fills the mind, the more it shapes the character — like sunlight steadily bending a plant toward itself.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-mind" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">05</span><h3>The Mind — Your Thought Life</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: thoughts are upstream of both feelings and actions. Whatever occupies your mind on repeat is quietly training your character.</p>
+        <p class="tactic-what">"Be transformed by the renewing of your mind" (Romans 12:2). "Whatever is true... noble... right... pure... lovely... admirable... think about such things" (Philippians 4:8).</p>
+        <p class="tactic-how">In practice: what you dwell on regularly shapes your attitudes, emotions, choices, and habits. A renewed mind leads to a transformed life — not instantly, but the same way a well-worn path gets deeper with every walk down it.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-friends" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">06</span><h3>Friends and Companions</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: you are not shaped in isolation. The people you spend the most time with are quietly rewriting your defaults.</p>
+        <p class="tactic-what">"Walk with the wise and become wise, for a companion of fools suffers harm" (Proverbs 13:20). "Bad company corrupts good character" (1 Corinthians 15:33).</p>
+        <p class="tactic-how">In practice: good friends tend to encourage wisdom, holiness, love, and faith. Ungodly influences tend to encourage pride, anger, greed, immorality, and foolishness — often so gradually you don't notice the drift until it's already happened.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-habits" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">07</span><h3>Habits and Daily Practice</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: character isn't built in dramatic moments nearly as often as it's built in small, repeated ones.</p>
+        <p class="tactic-what">"Do not merely listen to the word... Do what it says" (James 1:22). "Everyone when fully trained will be like their teacher" (Luke 6:40). Repeated obedience gradually becomes who you are.</p>
+        <p class="tactic-how">In practice: daily prayer, reading Scripture, serving others, forgiving quickly, speaking kindly, and practicing honesty are small enough to feel unimportant on any single day — and powerful enough to define an entire life over years.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-trials" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">08</span><h3>Trials and Suffering</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: comfort rarely produces maturity. Difficulty, faithfully endured, is one of Scripture's most consistent character-building tools.</p>
+        <p class="tactic-what">"Suffering produces perseverance; perseverance, character; and character, hope" (Romans 5:3–5). "The testing of your faith produces perseverance" (James 1:2–4).</p>
+        <p class="tactic-how">In practice: trials develop endurance, faith, patience, humility, and a deepened dependence on God — not automatically, but for those who keep trusting God through them rather than growing bitter.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-discipline" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">09</span><h3>Discipline and Correction</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: how you respond to correction is one of the clearest predictors of whether your character will keep growing or stall out.</p>
+        <p class="tactic-what">"No discipline seems pleasant at the time... Later on, however, it produces a harvest of righteousness and peace" (Hebrews 12:11). "Whoever loves discipline loves knowledge" (Proverbs 12:1).</p>
+        <p class="tactic-how">In practice: people who accept correction tend to grow in wisdom, humility, self-control, and maturity. Those who reject it tend to stay exactly where they are, or get worse.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-speech" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">10</span><h3>Speech</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: your words are one of the fastest, most honest readouts of what's actually happening in your heart.</p>
+        <p class="tactic-what">"For the mouth speaks what the heart is full of" (Matthew 12:34). James chapter 3 describes the tongue as small but powerful enough to bless or to destroy.</p>
+        <p class="tactic-how">In practice: speech reflects love, patience, gentleness, truthfulness, and self-control — or the absence of them. Listening carefully to someone's habitual words, not just their best moments, often reveals their real character.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-treasure" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">11</span><h3>What You Love</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: your deepest loves quietly decide your priorities, and your priorities quietly decide your character.</p>
+        <p class="tactic-what">"For where your treasure is, there will your heart be also" (Matthew 6:21). What you treasure most is what you'll eventually resemble.</p>
+        <p class="tactic-how">In practice: love money above all, and greed tends to grow. Love power, and pride tends to grow. Love pleasure above God, and selfishness tends to grow. Love God above all else, and holiness and love tend to grow instead.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-obedience" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">12</span><h3>Obedience</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: knowledge alone changes nothing. Character only grows through what you actually do with what you know.</p>
+        <p class="tactic-what">"If you love Me, keep My commandments" (John 14:15). Knowing the truth is not enough — doing the truth is what actually transforms a person.</p>
+        <p class="tactic-how">In practice: every single act of obedience, even a small, unglamorous one, strengthens godly character a little more. Every act of willful disobedience weakens it a little more. There's no neutral ground.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-humility" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">13</span><h3>Humility or Pride</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: this one setting, humble or proud, determines whether every other influence on this list can actually reach you.</p>
+        <p class="tactic-what">"God opposes the proud but gives grace to the humble" (James 4:6). Humility opens the door to growth; pride quietly closes it.</p>
+        <p class="tactic-how">In practice: humility allows a person to learn, repent, accept correction, serve others, and depend on God. Pride resists all of it, because pride's whole strategy is refusing correction in the first place.</p>
+      </div>
+    </div>
+
+    <div class="tactic-card" id="comp-hope" tabindex="0" role="button" aria-expanded="false">
+      <div class="tactic-header"><span class="tactic-num">14</span><h3>Hope in Christ</h3><span class="tactic-chevron">⌄</span></div>
+      <div class="tactic-body">
+        <p class="tactic-why">Why it matters: what you expect about the future quietly shapes how you live right now, today.</p>
+        <p class="tactic-what">"Everyone who has this hope in Him purifies himself" (1 John 3:2–3). Knowing Christ will return motivates believers to pursue holiness in the present, not just someday.</p>
+        <p class="tactic-how">In practice: real hope produces perseverance, courage, and faithfulness — the opposite of the anxious, short-term thinking that so often drives people toward compromise.</p>
+      </div>
+    </div>
+
+    <blockquote class="section-quote">
+      <svg class="quote-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7c-2 0-4 2-4 5v5h5v-5H6c0-2 1-3 3-3zm10 0c-2 0-4 2-4 5v5h5v-5h-2c0-2 1-3 3-3z"/></svg>
+      <p class="quote-text">"The fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance: against such there is no law."</p>
+      <cite class="quote-attribution">— Galatians 5:22–23, KJV</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="section-04">
+  <div class="container">
+    <span class="section-label">Section 04</span>
+    <h2>How It Works — The Deep Mechanics</h2>
+    <p class="lede">Knowing the fourteen influences is one thing. Seeing how they actually connect, in order, is what makes the framework usable instead of just interesting.</p>
+
+    <p>The Bible doesn't present character formation as fourteen unrelated bullet points. It presents a progression — a chain where each link causes the next. Understanding this chain matters because it tells you where to intervene. If your habits are broken, going straight at the habit rarely works for long. You usually have to go further upstream, to the thoughts and choices actually producing that habit.</p>
+
+    <div class="step-flow">
+      <div class="flow-step">
+        <span class="flow-num">1</span>
+        <div class="flow-content"><h4>Heart</h4><p>The heart determines what you love and value — the deepest layer, and the true starting point.</p><span class="flow-ref">Proverbs 4:23</span></div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-step">
+        <span class="flow-num">2</span>
+        <div class="flow-content"><h4>Thoughts</h4><p>Whatever the heart values, the mind naturally gravitates toward — shaping attitudes and decisions.</p><span class="flow-ref">Romans 12:2</span></div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-step">
+        <span class="flow-num">3</span>
+        <div class="flow-content"><h4>Choices</h4><p>Repeated thoughts become actions the moment you choose. This is the hinge point between inner life and outer life.</p><span class="flow-ref">Deuteronomy 30:19</span></div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-step">
+        <span class="flow-num">4</span>
+        <div class="flow-content"><h4>Habits</h4><p>Repeated choices, made over and over without much thought, become habits — the automatic settings of daily life.</p><span class="flow-ref">James 1:22</span></div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-step">
+        <span class="flow-num">5</span>
+        <div class="flow-content"><h4>Character</h4><p>Habits, sustained long enough, stop being things you do and become part of who you actually are.</p><span class="flow-ref">Galatians 5:22–23</span></div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-step">
+        <span class="flow-num">6</span>
+        <div class="flow-content"><h4>Destiny</h4><p>Character, finally, shapes the direction and impact of your entire life — your relationships, your legacy, your walk with God.</p><span class="flow-ref">Proverbs 4:23</span></div>
+      </div>
+    </div>
+
+    <p>Notice something important about this chain: it runs in both directions at once. A soft heart produces good thoughts, which produce wise choices, which produce healthy habits, which produce strong character. But the same chain runs downhill just as easily. A hardened heart produces distorted thoughts, which produce compromised choices, which harden into destructive habits, which calcify into damaged character. Nobody wakes up one morning with a completely different character. It always arrives one link at a time, usually unnoticed until it's already set.</p>
+
+    <p>This is also why the fourteen influences from Section 03 aren't competing explanations. They're different pressure points on the same chain. The Word of God and the mind both work on link two, thoughts. Habits and daily practice work directly on link four. Friends and companions quietly influence nearly every link at once, because who you spend time with shapes what you think about, what you choose, and what becomes normal. Trials and discipline tend to act like forcing functions, exposing whatever is already true about the heart and either refining it or revealing its cracks.</p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">The 14 Influences, Grouped by Where They Act</div>
+      <canvas id="chart-categories" data-source="Author's categorization of Section 03's 14 named influences" height="260"></canvas>
+      <p class="chart-note">Grouping is descriptive, based on the fourteen influences named in Section 03 — not a ranking of importance.</p>
+    </div>
+
+    <p>One more mechanic worth naming clearly: none of this happens by human effort alone, according to Scripture. The Holy Spirit is described as working within this same chain, not as a separate, optional add-on. That's why Paul can say character qualities like patience and self-control are "fruit" rather than "achievements." A fruit tree doesn't strain to produce fruit. It simply stays connected to its root system, and the fruit follows as a natural result. The mechanics here are real and understandable, but they were never designed to be run on human willpower by itself.</p>
+  </div>
+</section>
+
+<section id="section-05">
+  <div class="container">
+    <span class="section-label">Section 05</span>
+    <h2>How to Apply It Daily</h2>
+    <p class="lede">Understanding the framework is only half the work. Here's what it actually looks like to put it into practice, one ordinary day at a time.</p>
+
+    <div class="action-grid">
+      <div class="action-card">
+        <span class="action-icon">❤️</span>
+        <div class="action-title">Guard your heart on purpose</div>
+        <div class="action-desc">Before reacting to anything, ask what's actually driving the reaction underneath. A worked example: if you catch yourself snapping at a coworker, pause and ask what fear or pride triggered it, rather than just apologizing for the tone and moving on.</div>
+        <a class="applies-to-tag" href="#comp-heart">↳ Applies: The Condition of the Heart</a>
+      </div>
+
+      <div class="action-card">
+        <span class="action-icon">📖</span>
+        <div class="action-title">Feed your mind with Scripture, daily</div>
+        <div class="action-desc">Set aside even ten unhurried minutes to read and actually think about a passage, not just skim it. A worked example: reading Philippians 4:8 slowly and asking, honestly, what you spent most of yesterday thinking about.</div>
+        <a class="applies-to-tag" href="#comp-word-of-god">↳ Applies: The Word of God</a>
+      </div>
+
+      <div class="action-card">
+        <span class="action-icon">🤝</span>
+        <div class="action-title">Choose your circle deliberately</div>
+        <div class="action-desc">Notice who you're becoming more like after time with certain people, and be honest about what that's teaching you. A worked example: if every hangout with a certain friend leaves you more cynical or more compromised, that's data worth acting on.</div>
+        <a class="applies-to-tag" href="#comp-friends">↳ Applies: Friends and Companions</a>
+      </div>
+
+      <div class="action-card">
+        <span class="action-icon">🔁</span>
+        <div class="action-title">Build one small habit of obedience</div>
+        <div class="action-desc">Pick one specific, repeatable act, not a vague resolution, and do it the same way every day for a month. A worked example: choosing to speak one honest, kind sentence before leaving the house each morning, rather than "trying to be nicer."</div>
+        <a class="applies-to-tag" href="#comp-habits">↳ Applies: Habits and Daily Practice</a>
+      </div>
+
+      <div class="action-card">
+        <span class="action-icon">🪞</span>
+        <div class="action-title">Welcome correction instead of resisting it</div>
+        <div class="action-desc">When someone points out a flaw, resist the urge to defend yourself for the first sixty seconds. A worked example: asking a trusted friend, "Is there anything about how I've been acting lately that's concerned you?" and actually sitting with the answer.</div>
+        <a class="applies-to-tag" href="#comp-discipline">↳ Applies: Discipline and Correction</a>
+      </div>
+
+      <div class="action-card">
+        <span class="action-icon">⛰️</span>
+        <div class="action-title">Let hardship refine you, not harden you</div>
+        <div class="action-desc">In the middle of a genuinely hard season, ask what it might be building in you rather than only asking when it will end. A worked example: journaling one honest sentence after a difficult day about what you're learning to depend on God for.</div>
+        <a class="applies-to-tag" href="#comp-trials">↳ Applies: Trials and Suffering</a>
+      </div>
+    </div>
+
+    <div class="checklist-box">
+      <h4>Quick-Start Checklist</h4>
+      <div class="checklist-item">Name what's actually driving your next strong reaction before you act on it</div>
+      <div class="checklist-item">Spend ten unhurried minutes in Scripture today, not just a quick skim</div>
+      <div class="checklist-item">Be honest about who you're becoming more like lately</div>
+      <div class="checklist-item">Pick one small, specific habit and repeat it daily for a month</div>
+      <div class="checklist-item">Ask a trusted person for honest feedback, then actually listen</div>
+      <div class="checklist-item">In hard seasons, ask what's being built, not just when it will end</div>
+    </div>
+
+    <blockquote class="section-quote">
+      <svg class="quote-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7c-2 0-4 2-4 5v5h5v-5H6c0-2 1-3 3-3zm10 0c-2 0-4 2-4 5v5h5v-5h-2c0-2 1-3 3-3z"/></svg>
+      <p class="quote-text">"Be ye doers of the word, and not hearers only, deceiving your own selves."</p>
+      <cite class="quote-attribution">— James 1:22, KJV</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="section-06">
+  <div class="container">
+    <span class="section-label">Section 06</span>
+    <h2>Benefits & Consequences</h2>
+    <p class="lede">Character formation isn't neutral. Scripture is honest that these fourteen influences lead somewhere over time — either toward a certain kind of life, or away from it.</p>
+
+    <div class="contrast-grid">
+      <div class="contrast-col benefits">
+        <h4>Over Time, Keeping These</h4>
+        <div class="contrast-item"><span class="contrast-dot"></span><div><strong>Growing Christlikeness</strong><span>A steady, often unspectacular increase in love, humility, and patience — the kind of change people notice in you before you notice it yourself.</span></div></div>
+        <div class="contrast-item"><span class="contrast-dot"></span><div><strong>Deeper, steadier peace</strong><span>Less of your day spent reacting out of fear or wounded pride, because your identity isn't riding on every outcome anymore.</span></div></div>
+        <div class="contrast-item"><span class="contrast-dot"></span><div><strong>Stronger, more trusted relationships</strong><span>People learn they can rely on your word matching your actions, which is the actual foundation trust is built on.</span></div></div>
+        <div class="contrast-item"><span class="contrast-dot"></span><div><strong>A legacy that outlasts you</strong><span>A life whose influence keeps shaping others for good long after any single accomplishment is forgotten.</span></div></div>
+      </div>
+      <div class="contrast-col consequences">
+        <h4>Over Time, Ignoring These</h4>
+        <div class="contrast-item"><span class="contrast-dot"></span><div><strong>Quiet spiritual drift</strong><span>Distance from God rarely arrives as one dramatic decision. It usually arrives as a thousand small, unnoticed steps away.</span></div></div>
+        <div class="contrast-item"><span class="contrast-dot"></span><div><strong>Compounding bitterness</strong><span>Unprocessed trials and unforgiven wounds don't stay neutral. Left alone, they harden the very heart they're meant to refine.</span></div></div>
+        <div class="contrast-item"><span class="contrast-dot"></span><div><strong>Eroded trust</strong><span>A gap between what you say and what you consistently do quietly costs you credibility, one small inconsistency at a time.</span></div></div>
+        <div class="contrast-item"><span class="contrast-dot"></span><div><strong>A wasted legacy</strong><span>Talent and opportunity without character tend to be remembered for the compromise, not the accomplishment.</span></div></div>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Character Trajectory Over a Lifetime (Illustrative)</div>
+      <canvas id="chart-trajectory" data-source="Conceptual illustration based on the sowing-and-reaping principle in Galatians 6:7–9" height="260"></canvas>
+      <p class="chart-note">This is a conceptual illustration of a biblical pattern, not measured data — Scripture consistently teaches that small, sustained choices compound over years, in either direction (Galatians 6:7–9).</p>
+    </div>
+
+    <p>None of these outcomes arrive overnight, in either direction. That's exactly the point. Scripture describes character formation as sowing and reaping — a slow, compounding process where today's small choice barely registers, but this same choice repeated for years becomes the shape of an entire life.</p>
+
+    <blockquote class="section-quote">
+      <svg class="quote-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7c-2 0-4 2-4 5v5h5v-5H6c0-2 1-3 3-3zm10 0c-2 0-4 2-4 5v5h5v-5h-2c0-2 1-3 3-3z"/></svg>
+      <p class="quote-text">"Be not deceived: evil communications corrupt good manners."</p>
+      <cite class="quote-attribution">— 1 Corinthians 15:33, KJV</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="section-07">
+  <div class="container">
+    <span class="section-label">Section 07</span>
+    <h2>Dos & Don'ts</h2>
+    <p class="lede">Where Section 06 looked at where these choices eventually lead, this is the shorter, sharper list — what to actually do or avoid today.</p>
+
+    <div class="dd-grid">
+      <div class="dd-col dos">
+        <h4>Do</h4>
+        <div class="dd-item"><strong>🙏 Examine your heart, not just your actions</strong><span>Ask what's driving a behavior before trying to just stop the behavior itself.</span></div>
+        <div class="dd-item"><strong>📖 Stay in Scripture, even on flat days</strong><span>Consistency, not intensity, is what actually reshapes the mind over time.</span></div>
+        <div class="dd-item"><strong>🤝 Choose companions who point you toward Christ</strong><span>Proximity is influence, whether you intend it to be or not.</span></div>
+        <div class="dd-item"><strong>🔁 Build one small habit at a time</strong><span>A single sustainable practice beats five ambitious ones you'll quit by February.</span></div>
+        <div class="dd-item"><strong>🪞 Accept correction the first time it's offered</strong><span>Waiting until it's forced on you usually means waiting until the damage is bigger.</span></div>
+      </div>
+      <div class="dd-col donts">
+        <h4>Don't</h4>
+        <div class="dd-item"><strong>🚫 Manage behavior while ignoring the heart</strong><span>Because the same root will keep producing the same fruit, no matter how well you disguise the leaves.</span></div>
+        <div class="dd-item"><strong>🚫 Isolate yourself from community and correction</strong><span>Because unchecked blind spots don't stay small — they quietly calcify into settled character flaws.</span></div>
+        <div class="dd-item"><strong>🚫 Let hardship go unprocessed</strong><span>Because unresolved pain rarely disappears on its own — it usually hardens into bitterness instead.</span></div>
+        <div class="dd-item"><strong>🚫 Let your speech run ahead of your heart's real condition</strong><span>Because words spoken in a moment can cost trust that takes years to rebuild.</span></div>
+        <div class="dd-item"><strong>🚫 Chase growth through willpower alone</strong><span>Because self-effort without the Holy Spirit tends to produce exhausted performance, not real, lasting fruit.</span></div>
+      </div>
+    </div>
+
+    <blockquote class="section-quote">
+      <svg class="quote-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7c-2 0-4 2-4 5v5h5v-5H6c0-2 1-3 3-3zm10 0c-2 0-4 2-4 5v5h5v-5h-2c0-2 1-3 3-3z"/></svg>
+      <p class="quote-text">"No chastening for the present seemeth to be joyous, but grievous: nevertheless afterward it yieldeth the peaceable fruit of righteousness."</p>
+      <cite class="quote-attribution">— Hebrews 12:11, KJV</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="section-08">
+  <div class="container">
+    <span class="section-label">Section 08</span>
+    <h2>Famous Individuals</h2>
+    <p class="lede">These fourteen influences aren't abstract theory. Here's what they look like in the lives of five real people, separated by thousands of years, who were all shaped by the same forces.</p>
+
+    <div class="story-grid">
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">👑</span><span class="story-name">King David</span><span class="story-trait">A Heart Surrendered</span></div>
+        <p class="story-hook">He committed adultery and arranged a man's death to cover it up. What happened next is exactly why the Bible calls him a man after God's own heart.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>David's life is a case study in nearly everything this guide covers, including its worst-case scenario. After seeing Bathsheba and taking her while her husband Uriah was away at war, David tried to cover the resulting pregnancy by arranging Uriah's death in battle. For months, he lived with an unaddressed heart, and the silence nearly destroyed him. Psalm 32 describes that season in raw, physical terms: his bones wasting away, his strength drained "as in the drought of summer," because he stayed silent about his sin instead of bringing it to God.</p>
+          <p>The turning point came through discipline and correction, one of the fourteen influences from Section 03. The prophet Nathan confronted David directly with a parable about a rich man who stole a poor man's only lamb. David, furious at the injustice in the story, declared the man deserved to die, not realizing he was condemning himself. Nathan's response was simply, "Thou art the man." That single moment of correction is what cracked David's defenses open.</p>
+          <p>What followed is recorded in Psalm 51, one of the most honest prayers of repentance in all of Scripture. David doesn't minimize what he did or bargain with God. He asks God to create in him a clean heart, to renew a right spirit within him, going straight to the root rather than just managing the fallout. That single prayer illustrates the entire chain from Section 04 in reverse: he recognized that his choices had flowed from a corrupted heart, and that only a renewed heart, not better behavior management, could actually fix it.</p>
+          <p>David's character wasn't defined by never failing. It was defined by how he responded when he did. Scripture doesn't hide his worst moment, and it doesn't pretend the consequences disappeared either — his family suffered real, lasting pain from that season. But God's own assessment of David, spoken generations later through the prophet Samuel and repeated in Acts 13:22, still called him "a man after mine own heart, which shall fulfil all my will." Not a perfect man. A surrendered one, who let correction reach all the way down to the heart instead of stopping at the surface.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">✉️</span><span class="story-name">The Apostle Paul</span><span class="story-trait">A Mind Renewed</span></div>
+        <p class="story-hook">He once hunted Christians down for a living. Then a light on a desert road changed everything he thought he knew — including his own mind.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>Before he was the Apostle Paul, he was Saul of Tarsus, a zealous persecutor of the early church, present at the stoning of Stephen and actively traveling to arrest Christians. Acts 9 describes him on the road to Damascus, still "breathing out threatenings and slaughter," when a blinding light stopped him and a voice asked why he was persecuting Jesus himself. Saul was left blind for three days, fasting, before a disciple named Ananias, trusting God despite his understandable fear of the man, restored his sight.</p>
+          <p>What happened after that encounter is the clearest biblical picture of the Holy Spirit and the renewed mind working together. Paul didn't just change his behavior. His entire framework for understanding the world was rebuilt from the ground up. The man who once saw following Jesus as a threat to be eliminated became the person who would write more of the New Testament than anyone else, largely explaining exactly how character transformation works.</p>
+          <p>It's not a coincidence that Paul, of all people, is the one who wrote "be not conformed to this world: but be ye transformed by the renewing of your mind" in Romans 12:2. He had lived the before and after of that exact sentence. His old mind had convinced him that violence in God's name was righteous. His renewed mind understood grace, and spent the rest of his life defending it, even through beatings, shipwrecks, and imprisonment, which he described in 2 Corinthians 11.</p>
+          <p>Paul's later life shows what the framework from Section 04 looks like sustained over decades: a transformed heart producing renewed thoughts, deliberate choices to plant churches and disciple believers across the Roman world, habits of prayer and tentmaking to support his ministry, and a character so consistent under suffering that he could write from a Roman prison, "I have learned, in whatsoever state I am, therewith to be content" (Philippians 4:11). The man who once tried to destroy the church became one of its clearest architects, not because he tried harder, but because his mind was genuinely made new.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">📜</span><span class="story-name">Augustine of Hippo</span><span class="story-trait">Transformed by the Word</span></div>
+        <p class="story-hook">He spent years chasing ambition and pleasure while his mother prayed. Then, in a garden, a child's voice and a single verse changed the trajectory of Western Christianity.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>Augustine, born in North Africa in 354 AD, spent much of his young adulthood chasing exactly what Section 03 warns about under "What You Love": ambition, status, and physical pleasure, all while his mother Monica prayed for his conversion for years. He became a brilliant rhetoric teacher, moved through several philosophical systems, and later described that entire period of his life with striking honesty in his autobiography, Confessions, one of the first true memoirs in Western literature.</p>
+          <p>The turning point, famously recorded in Confessions Book 8, happened in a garden in Milan in 386 AD. Augustine was in deep inner turmoil, torn between his old habits and his growing conviction of the truth of Christianity, when he heard what sounded like a child's voice from a neighboring house repeating, "Take up and read." He picked up a copy of Paul's letters and opened it at random to Romans 13:13–14, a passage urging believers to put away sensuality and instead "put ye on the Lord Jesus Christ." He later wrote that the moment the sentence ended, a light of certainty flooded his heart and all his doubt vanished.</p>
+          <p>What makes Augustine's story such a clear picture of "The Word of God" as a character-shaping influence is how specific and immediate the change was. He didn't gradually talk himself into new beliefs. A single passage, read at the right moment in a heart already being prepared by years of prayer and inner conflict, reoriented the rest of his life. He was baptized the following year and eventually became Bishop of Hippo in North Africa.</p>
+          <p>The rest of Augustine's life demonstrates the habits and obedience links from Section 04 sustained for decades: a disciplined life of study, preaching, and pastoral care, and theological writing, including The City of God, that still shapes Christian thought today. His own summary of the restlessness that drove his search, and the peace that ended it, remains one of the most quoted lines in Christian history: a heart that stays unsettled until it finds its rest in God.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">🌾</span><span class="story-name">Joseph, Son of Jacob</span><span class="story-trait">Integrity Through Trials</span></div>
+        <p class="story-hook">Sold by his own brothers, falsely accused, and forgotten in prison for years. Somehow, none of it made him bitter.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>Joseph's story, told across Genesis chapters 37 through 50, is the Bible's clearest extended case study in "Trials and Suffering" as a character-forming influence. His own brothers, jealous of their father's favoritism, sold him into slavery in Egypt. Sold to an official named Potiphar, Joseph rose to a position of trust, only to be falsely accused of assault by Potiphar's wife after he refused her advances, and thrown into prison for a crime he didn't commit.</p>
+          <p>What's remarkable is not that Joseph suffered. Plenty of people suffer and come out bitter, hardened, or broken. What's remarkable is what Scripture shows happening underneath the suffering. Genesis repeatedly notes that "the Lord was with Joseph," even in slavery and even in prison, and that Joseph kept doing his work with integrity in circumstances that would have justified despair or resentment. His character didn't crack under trial. It held, and by some accounts, it deepened.</p>
+          <p>Eventually, through a chain of events involving Pharaoh's dreams, Joseph was elevated to the second-highest position in Egypt, tasked with preparing the nation for a coming famine. Years later, his brothers, the very ones who sold him into slavery, came to Egypt seeking grain, not recognizing the powerful official standing before them as their brother. Joseph had every justification for revenge and every bit of the power needed to carry it out.</p>
+          <p>Instead, in one of the most quoted lines in the Old Testament, Joseph told his terrified brothers, "Ye thought evil against me; but God meant it unto good" (Genesis 50:20). That single sentence is the fruit of years of trials processed rightly instead of wrongly. Joseph didn't pretend the betrayal, slavery, and false imprisonment weren't real wrongs. He simply refused to let those wrongs write the story of his character. He chose forgiveness over vengeance, provision over punishment, and trust in God's larger purpose over bitterness at the injustice done to him. Few stories in Scripture show more clearly that trials don't automatically build character. What you do with them does.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">🖋️</span><span class="story-name">C.S. Lewis</span><span class="story-trait">A Mind Convinced, A Life Surrendered</span></div>
+        <p class="story-hook">He called himself the most reluctant convert in all England. His mind fought the truth for years — until it couldn't anymore.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>C.S. Lewis spent much of his early adulthood as a committed atheist and Oxford academic, convinced that Christianity was, at best, wishful thinking. His path toward faith wasn't emotional or sudden. It was slow, intellectual, and heavily influenced by conversations with fellow Oxford scholars, including J.R.R. Tolkien, who challenged Lewis's assumptions about myth, meaning, and reason over long walks and late-night discussions in the years leading up to 1931.</p>
+          <p>Lewis later described his own conversion in famously reluctant terms in his autobiography, Surprised by Joy, writing that he was brought into faith "kicking, struggling, resentful, and darting my eyes in every direction for a chance of escape," calling himself the most dejected and reluctant convert in all of England. This wasn't a man looking for comfort. It was a man whose thought life, one of the fourteen influences from Section 03, was slowly and rigorously argued into a conclusion he didn't initially want to reach.</p>
+          <p>What happened next demonstrates habits and obedience sustained over decades. Lewis went on to write some of the most widely read Christian books of the twentieth century, including Mere Christianity, originally delivered as wartime radio broadcasts explaining core Christian belief in plain, accessible language to a nation in crisis. He also wrote The Chronicles of Narnia, weaving deep theological ideas into stories that have shaped the imaginations of generations of children and adults alike.</p>
+          <p>Lewis's own writing repeatedly returns to the themes at the center of this guide: that character isn't manufactured by effort alone, that the mind and the will both have to be surrendered, and that a life aimed only at pleasure or self-protection will always end up smaller than one aimed at God. His famous line that a Christian who wants heaven has done the most for earth captures exactly what Section 06 describes: character grown from higher influences produces the deepest, most lasting benefits, even in the ordinary, present-day life of the person living it.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="section-09">
+  <div class="container">
+    <span class="section-label">Section 09</span>
+    <h2>Organizations</h2>
+    <p class="lede">These influences don't just shape individuals. Real organizations have been built entirely around helping people rebuild character through these same biblical forces.</p>
+
+    <div class="story-grid">
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">🔓</span><span class="story-name">Prison Fellowship</span><span class="story-trait">Discipline &amp; Correction</span></div>
+        <p class="story-hook">Founded by a disgraced White House aide who went to prison himself. His own correction became the blueprint for reaching hundreds of thousands of others.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>Charles "Chuck" Colson was once known as President Nixon's "hatchet man," a hard-edged political operative at the center of the Watergate scandal. In 1974, Colson pleaded guilty to obstruction of justice and served seven months in a federal prison in Alabama. Shortly before entering prison, Colson experienced a religious conversion that reoriented the entire direction of his life, a transformation he described candidly, including his own resistance to it, in his bestselling memoir Born Again.</p>
+          <p>Rather than quietly moving on after his release, Colson founded Prison Fellowship on August 9, 1976, exactly two years after Nixon's resignation. His conviction was direct: the men he had left behind in prison deserved the same encounter with correction, grace, and transformed character that had changed him. Prison Fellowship began with small Bible studies and retreats for federal prisoners and grew into the largest Christian nonprofit organization serving prisoners and their families in the world.</p>
+          <p>The organization's work embodies "Discipline and Correction" from Section 03 directly. Its programs don't simply punish or release people back into the same patterns. They walk incarcerated men and women through structured discipleship, life-skills training, and mentorship, treating character change as the actual goal, not just behavior management for the length of a sentence. Prison Fellowship also launched Angel Tree, connecting incarcerated parents with their children at Christmas, recognizing that character formation happens inside families, not just individuals.</p>
+          <p>Today, Prison Fellowship operates in all fifty states, working with more than a thousand prisons and reaching hundreds of thousands of incarcerated men and women each year, supported by tens of thousands of trained volunteers. Colson, who passed away in 2012, built an organization whose entire model rests on a principle straight out of Section 03: that people who are willing to receive correction, however painful at first, can be remade from the inside out, no matter how far they've fallen.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">🛎️</span><span class="story-name">The Salvation Army</span><span class="story-trait">Habits &amp; Daily Practice</span></div>
+        <p class="story-hook">It started with one preacher handing out soup in London's poorest streets. That single daily habit of service became a worldwide movement.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>William Booth, a Methodist minister, founded what would become The Salvation Army in 1865 in the East End of London, one of the poorest and most overlooked parts of the city. Booth's original mission, the East London Christian Mission, wasn't built on grand strategy. It was built on a simple, repeated daily practice: showing up where the need was, feeding the hungry, sheltering the homeless, and preaching the gospel in the same breath, day after day, in the streets rather than waiting for people to come to church.</p>
+          <p>That daily, unglamorous consistency is exactly what "Habits and Daily Practice" from Section 03 describes. Booth's organization, renamed The Salvation Army in 1878 and structured with a quasi-military framework of ranks, uniforms, and disciplined order, was built around the conviction that compassion has to be practiced routinely to actually change anything, not performed occasionally when it's convenient.</p>
+          <p>The Salvation Army's growth reflected that same principle at scale. What began as one man's street ministry expanded into a global organization operating in well over a hundred countries, running shelters, addiction recovery programs, disaster relief efforts, and thrift stores that fund ongoing charitable work. Its officers historically take vows of simplicity and service, embedding the same daily habits Booth modeled into the organization's entire structure.</p>
+          <p>What makes The Salvation Army a clear illustration of this guide's framework is how directly it ties belief to repeated action. Booth's own words, still associated with the organization's ethos, emphasized "soup, soap, and salvation," a blunt reminder that caring for physical need and spiritual need were never meant to be separated. More than a century and a half later, the organization's daily, practical habits of feeding, sheltering, and serving remain its defining character, proof that consistent small practices, sustained over generations, can shape not just individuals but an entire worldwide movement.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">🏋️</span><span class="story-name">YMCA</span><span class="story-trait">Friends &amp; Companions</span></div>
+        <p class="story-hook">A group of young clerks in London, worried about the influence of city life on each other, started meeting for prayer and support instead.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>George Williams founded the Young Men's Christian Association in London in 1844, initially as a response to the harsh, morally isolating conditions young men faced working in the city's drapery trade. Williams and a small group of coworkers, concerned about the negative influences surrounding them in the fast-growing industrial city, began meeting together for Bible study and prayer as an alternative to the unhealthy company many young men were falling into.</p>
+          <p>That founding impulse is a near-perfect real-world picture of "Friends and Companions" from Section 03. Williams understood, decades before anyone had modern language for peer influence, that the people young men spent their time with were quietly shaping who they became. Rather than simply warning against bad company, the YMCA built something better to belong to instead: a community structured around shared faith, mutual encouragement, and healthy activity.</p>
+          <p>The organization's approach became known for what was later called "muscular Christianity," the idea that spiritual, intellectual, and physical development belonged together, not in separate compartments. This is reflected even in the YMCA's own triangle logo, representing mind, body, and spirit as one integrated whole. The organization pioneered public gymnasiums, group sports, including the invention of basketball at a Massachusetts YMCA training school in 1891, and educational programs, all built around the same core idea: give people a healthy community to belong to, and their character develops differently.</p>
+          <p>Today the YMCA operates in over a hundred countries, serving millions of people through fitness, youth programs, and community services, with its explicitly Christian roots now expressed in different ways across different regions. But its founding insight remains intact: character isn't shaped in isolation. George Williams didn't just tell young men to avoid bad influences. He built them somewhere better to belong, exactly the kind of practical answer Section 03 points toward.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">🤲</span><span class="story-name">Alcoholics Anonymous</span><span class="story-trait">Humility &amp; Surrender</span></div>
+        <p class="story-hook">Two men, both unable to stay sober alone, discovered that admitting powerlessness was the first step toward actually changing.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>Alcoholics Anonymous was founded in 1935 by Bill Wilson and Dr. Bob Smith, two men whose own struggles with alcoholism had resisted every attempt at willpower-based recovery. Their approach grew directly out of the Oxford Group, a Christian movement of the era that emphasized honest self-examination, confession, restitution for wrongs done, and reliance on God rather than self-sufficiency, principles Wilson and Smith adapted into what became the Twelve Steps.</p>
+          <p>The very first step, admitting powerlessness over alcohol and that one's life had become unmanageable, is "Humility and Pride" from Section 03 in its rawest, most practical form. AA's entire model rests on the conviction that people don't get better by trying harder through sheer self-will. They get better by humbly admitting they can't fix themselves alone and surrendering to "a Power greater than ourselves," language deliberately open enough to reach people at every stage of faith while rooted in genuinely Christian origins.</p>
+          <p>What makes AA such a striking case study for this guide is how closely its structure mirrors the fourteen influences in Section 03 without necessarily naming them that way. Steps four and five call for a fearless moral inventory and confessing it honestly to another person, echoing biblical confession. Step eight and nine call for making amends, a form of restitution rooted in real repentance rather than just private regret. Sponsorship, the practice of walking alongside another person through recovery, mirrors "Friends and Companions" almost exactly.</p>
+          <p>Since its founding with a handful of struggling men in Akron, Ohio, AA has grown into a worldwide fellowship reaching millions of people across more than a hundred countries. Its enduring core insight, that humility, honest self-examination, and dependence on a power outside yourself are the actual starting point for lasting change, remains one of the clearest modern illustrations of a principle this guide keeps returning to: pride resists growth, and humility is what finally opens the door to it.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-header"><span class="story-avatar">📘</span><span class="story-name">Teen Challenge</span><span class="story-trait">The Word of God</span></div>
+        <p class="story-hook">A pastor felt compelled to leave his rural church and go stand outside a New York City courthouse, notebook in hand, unsure exactly why.</p>
+        <button class="story-toggle" aria-expanded="false">Read their story →</button>
+        <div class="story-full">
+          <p>David Wilkerson, a young pastor from rural Pennsylvania, felt an unusual conviction in 1958 to travel to New York City after reading a magazine article about a gang-related murder trial. What began as an unlikely, initially rejected attempt to reach troubled teenagers and gang members eventually grew into a sustained ministry, chronicled in his widely read book The Cross and the Switchblade, focused on reaching young people caught in addiction and violence with the message of the gospel.</p>
+          <p>Out of that work, Wilkerson founded Teen Challenge in 1958, a residential, faith-based recovery program built on a conviction that stood in sharp contrast to the secular treatment models of the era: that lasting freedom from addiction required more than behavior modification. It required a renewed heart and mind, shaped by consistent, saturated exposure to Scripture, exactly "The Word of God" from Section 03 applied as an entire treatment model.</p>
+          <p>Teen Challenge programs are structured around daily Bible study, discipleship, structured routine, and community life, often running many months longer than typical secular treatment programs. The underlying premise is direct: if the mind and heart are being reshaped by Scripture on a daily, sustained basis, changed behavior follows as a downstream result, not as the primary target of the program itself.</p>
+          <p>Independent studies and the organization's own long-term outcome data have reported notably higher long-term sobriety rates among graduates compared to many secular alternatives, though outcomes vary and are debated across different studies and program sites. What's less debated is the scale of the ministry's growth: from one small outreach outside a courthouse, Teen Challenge has grown into a global network of centers across dozens of countries. Wilkerson's founding instinct, that transformed character has to be rebuilt from the inside through the Word, not just managed from the outside through rules, remains the organization's defining principle today.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="section-10">
+  <div class="container">
+    <span class="section-label">Section 10</span>
+    <h2>Test What You've Learned</h2>
+    <p class="lede">Fifteen questions. Answer honestly, not by guessing — the point is to see what actually stuck.</p>
+
+    <div id="quiz-stepper">
+      <div id="quiz-progress-bar">
+        <span id="quiz-progress-text">Question <span id="quiz-current-num">1</span> of 15</span>
+        <span class="quiz-progress-sep">·</span>
+        <span id="quiz-score-display">Score: <span id="quiz-score">0</span>/15</span>
+      </div>
+      <div id="quiz-card-viewport">
+
+        <div class="quiz-card" data-question="0" data-tests-id="section-02" data-tests-label="What Is Character, Biblically?">
+          <p class="quiz-q-text">According to this guide, what does the Bible teach about character?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="true">It's formed over time and can be reshaped, not fixed at birth</button>
+            <button class="quiz-option">It's fixed permanently at birth, like eye color</button>
+            <button class="quiz-option">It's identical to your personality type</button>
+            <button class="quiz-option">It only matters for public reputation, not private life</button>
+          </div>
+          <div class="quiz-explanation" hidden>Section 02 corrects a common misconception: character is formed, not fixed. Because it's formed by identifiable influences, it can also be reshaped by those same influences.</div>
+        </div>
+
+        <div class="quiz-card" data-question="1" data-tests-id="section-01" data-tests-label="Why This Matters">
+          <p class="quiz-q-text">This guide compares behavior and character to leaves and roots. What's the point of that comparison?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Behavior and character are the same thing</button>
+            <button class="quiz-option" data-correct="true">You can trim behavior forever, but the tree stays the same shape unless the root changes</button>
+            <button class="quiz-option">Leaves are more important than roots</button>
+            <button class="quiz-option">Roots grow back automatically without any care</button>
+          </div>
+          <div class="quiz-explanation" hidden>Section 01 uses this analogy to explain why managing behavior alone rarely produces lasting change — real change has to reach the root, the heart.</div>
+        </div>
+
+        <div class="quiz-card" data-question="2" data-tests-id="comp-heart" data-tests-label="The Condition of the Heart">
+          <p class="quiz-q-text">According to Luke 6:45, where does what a person says and does ultimately come from?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Their circumstances alone</button>
+            <button class="quiz-option">Random chance</button>
+            <button class="quiz-option" data-correct="true">The treasury already stored up in their heart</button>
+            <button class="quiz-option">Whatever they were taught in school</button>
+          </div>
+          <div class="quiz-explanation" hidden>Luke 6:45 teaches that a person's words and actions flow from whatever is already stored in their heart — good or evil.</div>
+        </div>
+
+        <div class="quiz-card" data-question="3" data-tests-id="comp-holy-spirit" data-tests-label="The Holy Spirit">
+          <p class="quiz-q-text">Why does the guide emphasize that Galatians 5 calls these qualities "fruit of the Spirit" rather than "achievements of willpower"?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Because willpower isn't real</button>
+            <button class="quiz-option" data-correct="true">Because it shows these qualities grow naturally from the Spirit's work, not from gritted-teeth effort alone</button>
+            <button class="quiz-option">Because fruit and achievements mean exactly the same thing</button>
+            <button class="quiz-option">Because Paul was only speaking to farmers</button>
+          </div>
+          <div class="quiz-explanation" hidden>The word "fruit" points to organic growth from a healthy source, not a product manufactured purely by human effort — a distinction Section 03 draws out directly.</div>
+        </div>
+
+        <div class="quiz-card" data-question="4" data-tests-id="comp-word-of-god" data-tests-label="The Word of God">
+          <p class="quiz-q-text">Per 2 Timothy 3:16–17, what is Scripture described as useful for?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Only historical record-keeping</button>
+            <button class="quiz-option" data-correct="true">Teaching, rebuking, correcting, and training in righteousness</button>
+            <button class="quiz-option">Entertainment during long journeys</button>
+            <button class="quiz-option">Legal contracts between tribes</button>
+          </div>
+          <div class="quiz-explanation" hidden>2 Timothy 3:16–17 describes Scripture as God-breathed and useful for teaching, rebuking, correcting, and training in righteousness, so that believers are equipped for every good work.</div>
+        </div>
+
+        <div class="quiz-card" data-question="5" data-tests-id="comp-mind" data-tests-label="The Mind — Your Thought Life">
+          <p class="quiz-q-text">Romans 12:2 says believers are transformed by what, specifically?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Renewing their wardrobe</button>
+            <button class="quiz-option">Ignoring their thoughts entirely</button>
+            <button class="quiz-option" data-correct="true">The renewing of their mind</button>
+            <button class="quiz-option">Ceasing to make any choices</button>
+          </div>
+          <div class="quiz-explanation" hidden>Romans 12:2 ties transformation directly to the mind being renewed, not conformed to worldly patterns of thought.</div>
+        </div>
+
+        <div class="quiz-card" data-question="6" data-tests-id="comp-friends" data-tests-label="Friends and Companions">
+          <p class="quiz-q-text">What does Proverbs 13:20 warn happens to a companion of fools?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Nothing — company has no real effect on character</button>
+            <button class="quiz-option" data-correct="true">They suffer harm</button>
+            <button class="quiz-option">They automatically become wise instead</button>
+            <button class="quiz-option">They become famous</button>
+          </div>
+          <div class="quiz-explanation" hidden>Proverbs 13:20 contrasts walking with the wise, which produces wisdom, against being a companion of fools, which brings harm.</div>
+        </div>
+
+        <div class="quiz-card" data-question="7" data-tests-id="comp-habits" data-tests-label="Habits and Daily Practice">
+          <p class="quiz-q-text">According to James 1:22, what's the problem with only listening to Scripture?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">There's no problem — listening alone is sufficient</button>
+            <button class="quiz-option" data-correct="true">Hearing without doing deceives yourself about your own spiritual condition</button>
+            <button class="quiz-option">It's impossible to listen without also acting</button>
+            <button class="quiz-option">James was only addressing teachers, not regular believers</button>
+          </div>
+          <div class="quiz-explanation" hidden>James 1:22 warns against being hearers only, calling that self-deception — real change requires becoming doers of the word, repeated into habits.</div>
+        </div>
+
+        <div class="quiz-card" data-question="8" data-tests-id="comp-trials" data-tests-label="Trials and Suffering">
+          <p class="quiz-q-text">In Romans 5:3–5, what is the order Paul describes suffering producing?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Suffering produces despair, which produces isolation</button>
+            <button class="quiz-option" data-correct="true">Suffering produces perseverance, perseverance produces character, character produces hope</button>
+            <button class="quiz-option">Suffering produces wealth, which produces comfort</button>
+            <button class="quiz-option">Suffering produces nothing of lasting value</button>
+          </div>
+          <div class="quiz-explanation" hidden>Romans 5:3–5 lays out a specific chain: tribulation to perseverance, perseverance to character, and character to a hope that does not disappoint.</div>
+        </div>
+
+        <div class="quiz-card" data-question="9" data-tests-id="comp-discipline" data-tests-label="Discipline and Correction">
+          <p class="quiz-q-text">Hebrews 12:11 says discipline feels unpleasant at first, but afterward produces what?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Resentment toward whoever gave the correction</button>
+            <button class="quiz-option" data-correct="true">The peaceable fruit of righteousness</button>
+            <button class="quiz-option">Immediate financial reward</button>
+            <button class="quiz-option">A permanent avoidance of all future correction</button>
+          </div>
+          <div class="quiz-explanation" hidden>Hebrews 12:11 acknowledges discipline is grievous in the moment, but says it later yields the peaceable fruit of righteousness for those who accept it.</div>
+        </div>
+
+        <div class="quiz-card" data-question="10" data-tests-id="comp-humility" data-tests-label="Humility or Pride">
+          <p class="quiz-q-text">Why does the guide describe humility as the setting that determines whether every other influence can reach you?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Because humility guarantees wealth</button>
+            <button class="quiz-option" data-correct="true">Because pride resists correction, closing the door that humility keeps open to growth</button>
+            <button class="quiz-option">Because humble people never make mistakes</button>
+            <button class="quiz-option">Because pride and humility are unrelated to growth</button>
+          </div>
+          <div class="quiz-explanation" hidden>James 4:6 says God gives grace to the humble but resists the proud — pride's core strategy is refusing correction, which blocks nearly every other influence in Section 03 from having any effect.</div>
+        </div>
+
+        <div class="quiz-card" data-question="11" data-tests-id="section-04" data-tests-label="How It Works — The Deep Mechanics">
+          <p class="quiz-q-text">What is the correct order of the six-link chain described in Section 04?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">Destiny, Character, Habits, Choices, Thoughts, Heart</button>
+            <button class="quiz-option" data-correct="true">Heart, Thoughts, Choices, Habits, Character, Destiny</button>
+            <button class="quiz-option">Choices, Heart, Destiny, Habits, Thoughts, Character</button>
+            <button class="quiz-option">Habits, Character, Heart, Thoughts, Choices, Destiny</button>
+          </div>
+          <div class="quiz-explanation" hidden>Section 04 lays out the chain in this order: Heart shapes Thoughts, Thoughts shape Choices, Choices become Habits, Habits form Character, and Character determines Destiny.</div>
+        </div>
+
+        <div class="quiz-card" data-question="12" data-tests-id="section-06" data-tests-label="Benefits & Consequences">
+          <p class="quiz-q-text">What's the difference between Section 06 (Benefits & Consequences) and Section 07 (Dos & Don'ts)?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">They cover exactly the same content in different words</button>
+            <button class="quiz-option" data-correct="true">Section 06 looks at long-term outcomes; Section 07 gives specific actions for today</button>
+            <button class="quiz-option">Section 06 is about money; Section 07 is about relationships</button>
+            <button class="quiz-option">There is no meaningful difference between them</button>
+          </div>
+          <div class="quiz-explanation" hidden>Section 06 operates at the outcome level, the kind of life a pattern produces over time. Section 07 operates at the action level, specific things to do or avoid right now.</div>
+        </div>
+
+        <div class="quiz-card" data-question="13" data-tests-id="section-08" data-tests-label="Famous Individuals">
+          <p class="quiz-q-text">Which biblical figure told his brothers, "Ye thought evil against me; but God meant it unto good," after they had sold him into slavery?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">King David</button>
+            <button class="quiz-option">The Apostle Paul</button>
+            <button class="quiz-option" data-correct="true">Joseph, son of Jacob</button>
+            <button class="quiz-option">Augustine of Hippo</button>
+          </div>
+          <div class="quiz-explanation" hidden>Joseph spoke these words to his brothers in Genesis 50:20, after being sold into slavery, falsely imprisoned, and later rising to power in Egypt.</div>
+        </div>
+
+        <div class="quiz-card" data-question="14" data-tests-id="section-09" data-tests-label="Organizations">
+          <p class="quiz-q-text">Which organization's first step centers on admitting powerlessness and surrendering to a power greater than oneself?</p>
+          <div class="quiz-options">
+            <button class="quiz-option">The Salvation Army</button>
+            <button class="quiz-option">YMCA</button>
+            <button class="quiz-option" data-correct="true">Alcoholics Anonymous</button>
+            <button class="quiz-option">Teen Challenge</button>
+          </div>
+          <div class="quiz-explanation" hidden>Alcoholics Anonymous's first of the Twelve Steps centers on admitting powerlessness over addiction, a direct real-world example of "Humility and Pride" from Section 03.</div>
+        </div>
+
+      </div>
+      <div id="quiz-nav">
+        <button id="quiz-prev-btn" class="quiz-nav-btn" disabled>Previous</button>
+        <button id="quiz-next-btn" class="quiz-nav-btn quiz-nav-btn-primary" disabled>Next</button>
+      </div>
+    </div>
+
+    <div id="quiz-complete" class="quiz-complete" hidden>
+      <div class="quiz-complete-score">Score: <span id="quiz-final-score">0 / 15</span></div>
+      <p id="quiz-complete-message"></p>
+      <div id="quiz-review-list"></div>
+      <button id="quiz-retake-btn" class="quiz-retake-btn">↺ Retake Quiz</button>
+    </div>
+  </div>
+</section>
+
+<section id="section-11">
+  <div class="container">
+    <span class="section-label">Section 11</span>
+    <h2>Key Takeaways</h2>
+    <p class="lede">Three lines worth carrying with you, each one tied to a specific place this guide already walked through.</p>
+
+    <div class="takeaway-banner">
+      <div class="takeaway-item">
+        <a class="applies-to-tag" href="#comp-heart">↳ The Condition of the Heart</a>
+        <div class="takeaway-num">01</div>
+        <h4>You don't rise to the level of your goals. You default to the condition of your heart.</h4>
+        <p>Under pressure, you won't perform your best intentions — you'll reveal whatever's actually been stored up inside.</p>
+      </div>
+      <div class="takeaway-item">
+        <a class="applies-to-tag" href="#comp-word-of-god">↳ The Word of God</a>
+        <div class="takeaway-num">02</div>
+        <h4>What you feed daily is what eventually feeds you.</h4>
+        <p>Scripture read once in a while informs you. Scripture returned to daily quietly reshapes you.</p>
+      </div>
+      <div class="takeaway-item">
+        <a class="applies-to-tag" href="#comp-discipline">↳ Discipline and Correction</a>
+        <div class="takeaway-num">03</div>
+        <h4>The correction you resist today is the character you're refusing tomorrow.</h4>
+        <p>Growth was never optional in Scripture's picture of maturity. Only your willingness to receive it is.</p>
+      </div>
+    </div>
+
+    <p>Character isn't assembled overnight, and it isn't something you either have or don't. It's grown, the way anything living is grown — slowly, through what you let into your heart, your mind, your relationships, and your daily habits. Scripture doesn't promise instant transformation. It promises a real, workable process, one that's been proven across thousands of years, in kings, apostles, prisoners, and ordinary people who simply kept showing up to it.</p>
+  </div>
+</section>
+
+<section id="section-12">
+  <div class="container">
+    <span class="section-label">Section 12</span>
+    <h2>Disclaimer &amp; Sources</h2>
+    <div class="disclaimer-card">
+      <h4>Scripture Translation</h4>
+      <p>All Scripture quotations in this guide are taken from the King James Version (KJV), a public domain translation. Where phrasing is archaic, plain-language explanation is provided alongside the quotation.</p>
+
+      <h4>Purpose &amp; Scope</h4>
+      <p>This guide is intended for personal study and educational reflection. It is not a substitute for pastoral counseling, professional mental health care, or formal theological training. Readers working through difficult circumstances, trauma, or ongoing struggles are encouraged to seek support from a pastor, counselor, or other qualified professional in addition to personal study.</p>
+
+      <h4>Sources</h4>
+      <ul>
+        <li>The Holy Bible, King James Version (public domain).</li>
+        <li>Lewis, C.S. <em>Surprised by Joy: The Shape of My Early Life.</em> Geoffrey Bles, 1955.</li>
+        <li>Lewis, C.S. <em>Mere Christianity.</em> Geoffrey Bles, 1952.</li>
+        <li>Augustine of Hippo. <em>Confessions.</em> Translated editions widely available.</li>
+        <li>Colson, Charles W. <em>Born Again.</em> Chosen Books, 1976.</li>
+        <li>Wilkerson, David, with John and Elizabeth Sherrill. <em>The Cross and the Switchblade.</em> Van Kampen Press, 1963.</li>
+        <li>Prison Fellowship. Organizational history. <a href="https://www.prisonfellowship.org" target="_blank" rel="noopener">prisonfellowship.org</a></li>
+        <li>Alcoholics Anonymous World Services. Organizational history. <a href="https://www.aa.org" target="_blank" rel="noopener">aa.org</a></li>
+      </ul>
+
+      <h4>Content Note</h4>
+      <p>Historical and biographical details about Section 08 and 09 figures and organizations were verified against publicly available records at the time of writing. Founding dates and biographical facts for well-documented figures and organizations are drawn from widely available historical and biblical sources.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Built with the Interactive Guide Skill · Scripture: King James Version (KJV)
+</footer>
+
+<script>
+window.addEventListener('load', function() {
+
+  /* ===== Reading time per section + total ===== */
+  function computeReadTimes() {
+    var total = 0;
+    document.querySelectorAll('section[id]').forEach(function(sec) {
+      var words = (sec.innerText || '').trim().split(/\s+/).filter(Boolean).length;
+      var mins = Math.max(1, Math.round(words / 250));
+      total += mins;
+      var pill = document.getElementById('time-' + sec.id);
+      if (pill) pill.textContent = mins + ' min';
+    });
+    var totalPill = document.getElementById('total-read-time');
+    if (totalPill) totalPill.textContent = '⏱ ' + total + ' min read';
+  }
+  computeReadTimes();
+
+  /* ===== Sidebar open/close ===== */
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sb-overlay').classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sb-overlay').classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('sb-close').addEventListener('click', closeSidebar);
+  document.getElementById('sb-overlay').addEventListener('click', closeSidebar);
+  document.getElementById('menu-btn').addEventListener('click', openSidebar);
+
+  document.getElementById('sb-nav').addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (href && href[0] === '#') {
+      e.preventDefault();
+      var target = document.getElementById(href.slice(1));
+      if (target) {
+        var offset = 64;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+      if (window.innerWidth <= 860) closeSidebar();
+    }
+  });
+
+  /* ===== Shared offset-scroll helper (Thread of Application) ===== */
+  function scrollToAnchor(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    if (target.classList.contains('tactic-card') && !target.classList.contains('open')) {
+      target.classList.add('open');
+      target.setAttribute('aria-expanded', 'true');
+    }
+    if (target.classList.contains('story-card')) {
+      var full = target.querySelector('.story-full');
+      var toggle = target.querySelector('.story-toggle');
+      if (full && !full.classList.contains('open')) {
+        full.classList.add('open');
+        if (toggle) { toggle.textContent = '↑ Collapse'; toggle.setAttribute('aria-expanded', 'true'); }
+      }
+    }
+    var offset = 64;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    target.classList.add('anchor-pulse');
+    setTimeout(function() { target.classList.remove('anchor-pulse'); }, 1200);
+  }
+
+  document.body.addEventListener('click', function(e) {
+    var link = e.target.closest('a.applies-to-tag[href^="#"]');
+    if (!link) return;
+    e.preventDefault();
+    scrollToAnchor(link.getAttribute('href').slice(1));
+  });
+
+  /* ===== Progress bar / sidebar bar / floating pill ===== */
+  var CIRCUMFERENCE = 2 * Math.PI * 15.9;
+  function updateProgress() {
+    var scrolled = window.scrollY;
+    var total = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = total > 0 ? Math.round((scrolled / total) * 100) : 0;
+    var frac = total > 0 ? scrolled / total : 0;
+
+    document.getElementById('reading-bar-fill').style.width = pct + '%';
+    document.getElementById('sb-progress-fill').style.width = pct + '%';
+    document.getElementById('sb-progress-pct').textContent = pct + '%';
+
+    document.getElementById('pill-pct').textContent = pct + '%';
+    var ring = document.getElementById('ring-fill-circle');
+    ring.style.strokeDasharray = CIRCUMFERENCE;
+    ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - frac);
+    document.getElementById('reading-pill').classList.toggle('visible', scrolled > 80);
+    document.getElementById('back-to-top').classList.toggle('visible', scrolled > 400);
+  }
+  window.addEventListener('scroll', updateProgress);
+  updateProgress();
+
+  document.getElementById('back-to-top').addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ===== Scroll spy ===== */
+  var sectionMeta = {
+    'section-01': 'Why It Matters', 'section-02': 'What Is Character?',
+    'section-03': '14 Influences', 'section-04': 'How It Works',
+    'section-05': 'Applying It Daily', 'section-06': 'Benefits & Consequences',
+    'section-07': "Dos & Don'ts", 'section-08': 'Famous Individuals',
+    'section-09': 'Organizations', 'section-10': 'Quiz',
+    'section-11': 'Key Takeaways', 'section-12': 'Sources'
+  };
+  var sbLinks = document.querySelectorAll('.sb-link');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.id;
+        sbLinks.forEach(function(l) { l.classList.toggle('active', l.dataset.sectionId === id); });
+        var name = sectionMeta[id] || 'Introduction';
+        document.getElementById('topbar-title').textContent = name;
+        document.getElementById('pill-section').textContent = name;
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  document.querySelectorAll('section[id]').forEach(function(sec) { observer.observe(sec); });
+
+  /* ===== Tactic card accordion (Section 03) ===== */
+  function toggleTacticCard(card) {
+    var isOpen = card.classList.toggle('open');
+    card.setAttribute('aria-expanded', isOpen);
+  }
+  document.querySelectorAll('.tactic-card').forEach(function(card) {
+    card.addEventListener('click', function() { toggleTacticCard(card); });
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTacticCard(card); }
+    });
+  });
+
+  /* ===== Story cards (Sections 08/09) ===== */
+  document.querySelectorAll('.story-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var full = btn.nextElementSibling;
+      var isOpen = full.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+      btn.textContent = isOpen ? '↑ Collapse' : 'Read their story →';
+    });
+  });
+
+  /* ===== Listen Aloud (TTS) ===== */
+  (function() {
+    var btn = document.getElementById('listen-toggle');
+    if (!btn) return;
+    if (!('speechSynthesis' in window)) { btn.style.display = 'none'; return; }
+    var sections = Array.from(document.querySelectorAll('section[id]'));
+    var queue = [], queueIndex = 0, speaking = false;
+
+    function findCurrentSectionIndex() {
+      var idx = 0;
+      sections.forEach(function(sec, i) { if (sec.getBoundingClientRect().top <= 120) idx = i; });
+      return idx;
+    }
+    function speakNext() {
+      if (queueIndex >= queue.length) { stop(); return; }
+      var utter = new SpeechSynthesisUtterance(queue[queueIndex].innerText || '');
+      utter.rate = 1;
+      utter.onend = function() { if (!speaking) return; queueIndex++; speakNext(); };
+      speechSynthesis.speak(utter);
+    }
+    function start() {
+      speaking = true;
+      btn.classList.add('speaking');
+      btn.querySelector('.listen-icon').textContent = '⏸';
+      btn.setAttribute('aria-pressed', 'true');
+      queue = sections.slice(findCurrentSectionIndex());
+      queueIndex = 0;
+      speakNext();
+    }
+    function stop() {
+      speaking = false;
+      speechSynthesis.cancel();
+      btn.classList.remove('speaking');
+      btn.querySelector('.listen-icon').textContent = '🔊';
+      btn.setAttribute('aria-pressed', 'false');
+    }
+    btn.addEventListener('click', function() { speaking ? stop() : start(); });
+    document.body.addEventListener('click', function(e) {
+      if (speaking && e.target.closest('a[href^="#"]')) stop();
+    });
+  })();
+
+  /* ===== Print ===== */
+  var printBtn = document.getElementById('print-pdf-btn');
+  if (printBtn) printBtn.addEventListener('click', function() { window.print(); });
+
+  /* ===== Search ===== */
+  var searchIndex = [
+    { id: 'section-01', label: 'Why It Matters', keywords: 'urgency cost why root leaves' },
+    { id: 'section-02', label: 'What Is Character', keywords: 'definition heart treasury misconception' },
+    { id: 'section-03', label: '14 Influences', keywords: 'framework components list' },
+    { id: 'comp-heart', label: 'The Condition of the Heart', keywords: 'heart treasury luke' },
+    { id: 'comp-relationship-with-god', label: 'Relationship with God', keywords: 'abide vine john 15' },
+    { id: 'comp-holy-spirit', label: 'The Holy Spirit', keywords: 'fruit spirit galatians' },
+    { id: 'comp-word-of-god', label: 'The Word of God', keywords: 'scripture bible timothy psalm 119' },
+    { id: 'comp-mind', label: 'The Mind — Thought Life', keywords: 'renewing mind romans 12 philippians 4' },
+    { id: 'comp-friends', label: 'Friends and Companions', keywords: 'companions proverbs 13 corinthians 15' },
+    { id: 'comp-habits', label: 'Habits and Daily Practice', keywords: 'doers james 1 repetition' },
+    { id: 'comp-trials', label: 'Trials and Suffering', keywords: 'suffering perseverance romans 5 james 1' },
+    { id: 'comp-discipline', label: 'Discipline and Correction', keywords: 'hebrews 12 proverbs 12 chastening' },
+    { id: 'comp-speech', label: 'Speech', keywords: 'tongue mouth matthew 12 james 3' },
+    { id: 'comp-treasure', label: 'What You Love', keywords: 'treasure matthew 6 priorities' },
+    { id: 'comp-obedience', label: 'Obedience', keywords: 'commandments john 14' },
+    { id: 'comp-humility', label: 'Humility or Pride', keywords: 'james 4 grace proud' },
+    { id: 'comp-hope', label: 'Hope in Christ', keywords: '1 john 3 purify future' },
+    { id: 'section-04', label: 'How It Works', keywords: 'deep mechanics chain step diagram destiny' },
+    { id: 'section-05', label: 'Applying It Daily', keywords: 'action steps checklist practice' },
+    { id: 'section-06', label: 'Benefits & Consequences', keywords: 'outcomes trajectory drift' },
+    { id: 'section-07', label: "Dos & Don'ts", keywords: 'do dont actions today' },
+    { id: 'section-08', label: 'Famous Individuals', keywords: 'david paul augustine joseph lewis' },
+    { id: 'section-09', label: 'Organizations', keywords: 'prison fellowship salvation army ymca alcoholics anonymous teen challenge' },
+    { id: 'section-10', label: 'Quiz', keywords: 'test questions score' },
+    { id: 'section-11', label: 'Key Takeaways', keywords: 'remember this summary' },
+    { id: 'section-12', label: 'Sources', keywords: 'disclaimer translation kjv bibliography' }
+  ];
+  var searchInput = document.getElementById('search-input');
+  var searchResults = document.getElementById('search-results');
+  var activeResultIndex = -1;
+
+  function closeSearch() { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; activeResultIndex = -1; }
+
+  function renderResults(matches) {
+    searchResults.innerHTML = '';
+    matches.slice(0, 8).forEach(function(m, i) {
+      var item = document.createElement('div');
+      item.className = 'search-result-item' + (i === 0 ? ' active' : '');
+      item.dataset.targetId = m.id;
+      var lab = document.createElement('span');
+      lab.className = 'search-result-label';
+      lab.textContent = m.label;
+      item.appendChild(lab);
+      searchResults.appendChild(item);
+    });
+    activeResultIndex = matches.length ? 0 : -1;
+    searchResults.classList.toggle('visible', matches.length > 0);
+  }
+
+  function goToResult(id) {
+    closeSearch();
+    searchInput.value = '';
+    scrollToAnchor(id);
+  }
+
+  searchInput.addEventListener('input', function() {
+    var q = searchInput.value.trim().toLowerCase();
+    if (!q) { closeSearch(); return; }
+    var matches = searchIndex.filter(function(entry) {
+      return entry.label.toLowerCase().includes(q) || entry.keywords.toLowerCase().includes(q);
+    });
+    renderResults(matches);
+  });
+
+  searchInput.addEventListener('keydown', function(e) {
+    var items = Array.from(searchResults.querySelectorAll('.search-result-item'));
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeResultIndex = Math.min(activeResultIndex + 1, items.length - 1);
+      items.forEach(function(item, i) { item.classList.toggle('active', i === activeResultIndex); });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeResultIndex = Math.max(activeResultIndex - 1, 0);
+      items.forEach(function(item, i) { item.classList.toggle('active', i === activeResultIndex); });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      var target = items[activeResultIndex] || items[0];
+      if (target) goToResult(target.dataset.targetId);
+    } else if (e.key === 'Escape') {
+      closeSearch();
+    }
+  });
+
+  searchResults.addEventListener('click', function(e) {
+    var item = e.target.closest('.search-result-item');
+    if (item) goToResult(item.dataset.targetId);
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#search-wrap')) closeSearch();
+  });
+
+  /* ===== Quiz ===== */
+  var quizCards = Array.from(document.querySelectorAll('#quiz-card-viewport .quiz-card'));
+  var quizCurrent = 0;
+  var answered = new Array(15).fill(null);
+  var selectedIndexes = new Array(15).fill(null);
+  var missed = new Array(15).fill(null);
+
+  function updateScoreDisplay() {
+    var correct = answered.filter(function(a) { return a === 'correct'; }).length;
+    document.getElementById('quiz-score').textContent = correct;
+  }
+
+  function renderQuizCard(i) {
+    quizCards.forEach(function(c, idx) { c.hidden = idx !== i; });
+    document.getElementById('quiz-current-num').textContent = i + 1;
+    document.getElementById('quiz-prev-btn').disabled = i === 0;
+
+    var card = quizCards[i];
+    var isAnswered = answered[i] !== null;
+    var nextBtn = document.getElementById('quiz-next-btn');
+    nextBtn.disabled = !isAnswered;
+    nextBtn.textContent = i === 14 ? 'Finish' : 'Next';
+
+    var opts = Array.from(card.querySelectorAll('.quiz-option'));
+    opts.forEach(function(o) { o.classList.remove('selected', 'correct', 'wrong'); o.disabled = isAnswered; });
+    if (isAnswered) {
+      card.querySelector('.quiz-option[data-correct="true"]').classList.add('correct');
+      var selIdx = selectedIndexes[i];
+      if (selIdx !== null && answered[i] === 'wrong') { opts[selIdx].classList.add('selected', 'wrong'); }
+    }
+  }
+
+  function selectQuizOption(card, optBtn) {
+    var i = Number(card.dataset.question);
+    if (answered[i] !== null) return;
+    var opts = Array.from(card.querySelectorAll('.quiz-option'));
+    selectedIndexes[i] = opts.indexOf(optBtn);
+    var correctOpt = card.querySelector('.quiz-option[data-correct="true"]');
+    correctOpt.classList.add('correct');
+
+    if (optBtn === correctOpt) {
+      answered[i] = 'correct';
+      missed[i] = null;
+    } else {
+      optBtn.classList.add('selected', 'wrong');
+      answered[i] = 'wrong';
+      missed[i] = { id: card.dataset.testsId, label: card.dataset.testsLabel };
+    }
+    opts.forEach(function(o) { o.disabled = true; });
+    updateScoreDisplay();
+    var nextBtn = document.getElementById('quiz-next-btn');
+    nextBtn.disabled = false;
+    nextBtn.textContent = i === 14 ? 'Finish' : 'Next';
+  }
+
+  document.getElementById('quiz-card-viewport').addEventListener('click', function(e) {
+    var optBtn = e.target.closest('.quiz-option');
+    if (!optBtn || optBtn.disabled) return;
+    selectQuizOption(optBtn.closest('.quiz-card'), optBtn);
+  });
+
+  document.getElementById('quiz-prev-btn').addEventListener('click', function() {
+    if (quizCurrent > 0) { quizCurrent--; renderQuizCard(quizCurrent); }
+  });
+
+  document.getElementById('quiz-next-btn').addEventListener('click', function() {
+    if (quizCurrent === 14) {
+      document.getElementById('quiz-stepper').hidden = true;
+      showQuizComplete(answered.filter(function(a) { return a === 'correct'; }).length);
+      return;
+    }
+    quizCurrent++;
+    renderQuizCard(quizCurrent);
+  });
+
+  function showQuizComplete(correct) {
+    document.getElementById('quiz-final-score').textContent = correct + ' / 15';
+    var msgEl = document.getElementById('quiz-complete-message');
+    var listEl = document.getElementById('quiz-review-list');
+    listEl.innerHTML = '';
+
+    if (correct === 15) {
+      msgEl.textContent = "Perfect score — you've got this one down.";
+    } else {
+      msgEl.textContent = "Here's what to revisit:";
+      missed.forEach(function(m, i) {
+        if (!m) return;
+        var card = quizCards[i];
+        var explanationText = card.querySelector('.quiz-explanation').textContent;
+
+        var item = document.createElement('div');
+        item.className = 'quiz-review-item';
+
+        var a = document.createElement('a');
+        a.className = 'quiz-review-link';
+        a.href = '#' + m.id;
+        a.textContent = 'Q' + (i + 1) + ' — Review: ' + m.label + ' →';
+
+        var exp = document.createElement('p');
+        exp.className = 'quiz-review-explanation';
+        exp.textContent = explanationText;
+
+        item.appendChild(a);
+        item.appendChild(exp);
+        listEl.appendChild(item);
+      });
+    }
+    document.getElementById('quiz-complete').hidden = false;
+  }
+
+  document.getElementById('quiz-review-list').addEventListener('click', function(e) {
+    var link = e.target.closest('a.quiz-review-link');
+    if (!link) return;
+    e.preventDefault();
+    scrollToAnchor(link.getAttribute('href').slice(1));
+  });
+
+  document.getElementById('quiz-retake-btn').addEventListener('click', function() {
+    quizCurrent = 0;
+    answered = new Array(15).fill(null);
+    selectedIndexes = new Array(15).fill(null);
+    missed = new Array(15).fill(null);
+    quizCards.forEach(function(card) {
+      card.querySelectorAll('.quiz-option').forEach(function(opt) {
+        opt.classList.remove('selected', 'correct', 'wrong');
+        opt.disabled = false;
+      });
+    });
+    document.getElementById('quiz-score').textContent = '0';
+    document.getElementById('quiz-complete').hidden = true;
+    document.getElementById('quiz-stepper').hidden = false;
+    renderQuizCard(0);
+    scrollToAnchor('section-10');
+  });
+
+  renderQuizCard(0);
+
+  /* ===== Charts ===== */
+  var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  var accent2Color = getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim();
+  var accent3Color = getComputedStyle(document.documentElement).getPropertyValue('--accent3').trim();
+  var greenColor = getComputedStyle(document.documentElement).getPropertyValue('--green').trim();
+  var mutedColor = '#8b93a7';
+  var gridColor = 'rgba(255,255,255,0.06)';
+
+  var catCtx = document.getElementById('chart-categories');
+  if (catCtx) {
+    new Chart(catCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Heart & Mind', 'Spiritual', 'Relational & Circumstantial'],
+        datasets: [{
+          label: 'Number of the 14 influences',
+          data: [6, 4, 4],
+          backgroundColor: [accentColor, accent3Color, greenColor],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { beginAtZero: true, max: 8, ticks: { color: mutedColor, stepSize: 2 }, grid: { color: gridColor } },
+          y: { ticks: { color: '#eef0f4' }, grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  var trajCtx = document.getElementById('chart-trajectory');
+  if (trajCtx) {
+    new Chart(trajCtx, {
+      type: 'line',
+      data: {
+        labels: ['Year 1', 'Year 5', 'Year 10', 'Year 20', 'Year 30'],
+        datasets: [
+          {
+            label: 'Walking Closely with God',
+            data: [2, 4, 6, 8, 10],
+            borderColor: greenColor,
+            backgroundColor: 'transparent',
+            tension: 0.35
+          },
+          {
+            label: 'Drifting',
+            data: [2, 1.5, 1, 0.5, 0],
+            borderColor: accent2Color,
+            backgroundColor: 'transparent',
+            tension: 0.35
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: '#eef0f4' } } },
+        scales: {
+          x: { ticks: { color: mutedColor }, grid: { color: gridColor } },
+          y: { ticks: { display: false }, grid: { color: gridColor }, title: { display: true, text: 'Christlike Character (illustrative)', color: mutedColor } }
+        }
+      }
+    });
+  }
+
+});
+</script>
+
+</body>
+</html>
